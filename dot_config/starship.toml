@@ -1,118 +1,202 @@
-"$schema" = "https://starship.rs/config-schema.json"
-# ~/.config/starship.toml — managed by chezmoi (chezmoi edit ~/.config/starship.toml)
-# Same layout as the old Powerlevel10k setup: two lines in a frame,
-# powerline segments on the left (OS → folder → git), status/duration/langs/time on the right.
-# Tokyo Night colors; the segments carry their own background, so they read
-# the same in Ghostty's light and dark themes.
-
-add_newline = true
-command_timeout = 1000
+"$schema" = 'https://starship.rs/config-schema.json'
+# ~/.config/starship.toml — Gruvbox Rainbow preset recolored to Tokyo Night.
+# Managed by chezmoi: chezmoi edit ~/.config/starship.toml
 
 format = """
-[╭─](bright-black)\
-[](fg:#a3aed2)\
+[](color_orange)\
 $os\
-[](fg:#a3aed2 bg:#769ff0)\
+$username\
+[](bg:color_yellow fg:color_orange)\
 $directory\
-[](fg:#769ff0 bg:#394260)\
+[](fg:color_yellow bg:color_aqua)\
 $git_branch\
-$git_state\
 $git_status\
-[](fg:#394260)\
-$fill\
-$status\
-$cmd_duration\
-$jobs\
-$nodejs\
-$python\
+[](fg:color_aqua bg:color_blue)\
+$c\
+$cpp\
 $rust\
 $golang\
+$nodejs\
+$bun\
+$php\
 $java\
+$kotlin\
+$haskell\
+$python\
+[](fg:color_blue bg:color_bg3)\
 $docker_context\
-$time
-[╰─](bright-black)$character"""
+$conda\
+$pixi\
+[](fg:color_bg3 bg:color_bg1)\
+$time\
+[ ](fg:color_bg1)\
+$line_break$character"""
 
-[fill]
-symbol = " "
+palette = 'tokyo_night'
+
+# Tokyo Night colors (same family as Ghostty's TokyoNight / TokyoNight Day).
+# Segments carry their own background, so the prompt reads the same in light and dark mode.
+[palettes.tokyo_night]
+color_fg0    = '#c0caf5'   # light text, used on the dark segments
+color_dark   = '#1a1b26'   # dark text, used on the bright segments
+color_bg1    = '#292e42'
+color_bg3    = '#414868'
+color_blue   = '#7aa2f7'
+color_aqua   = '#73daca'
+color_cyan   = '#7dcfff'
+color_green  = '#9ece6a'
+color_orange = '#ff9e64'
+color_purple = '#bb9af7'
+color_red    = '#f7768e'
+color_yellow = '#e0af68'
 
 [os]
 disabled = false
-style = "bg:#a3aed2 fg:#090c0c"
-format = "[ $symbol ]($style)"
+style = "bg:color_orange fg:color_dark"
 
 [os.symbols]
-Macos = ""
+Windows = "󰍲 "
+Ubuntu = "󰕈 "
+SUSE = " "
+Raspbian = "󰐿 "
+Mint = "󰣭 "
+Macos = "󰀵 "
+Manjaro = " "
+Linux = "󰌽 "
+Gentoo = "󰣨 "
+Fedora = "󰣛 "
+Alpine = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = "󰣇 "
+Artix = "󰣇 "
+EndeavourOS = " "
+CentOS = " "
+Debian = "󰣚 "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Pop = " "
+
+[username]
+show_always = true
+style_user = "bg:color_orange fg:color_dark"
+style_root = "bg:color_orange fg:color_dark"
+format = '[$user ]($style)'
 
 [directory]
-style = "bg:#769ff0 fg:#e3e5e5 bold"
-format = "[ $path ]($style)[$read_only]($read_only_style)"
-truncation_length = 4
+style = "fg:color_dark bg:color_yellow"
+format = "[ $path ]($style)"
+truncation_length = 3
 truncation_symbol = "…/"
-truncate_to_repo = true
-read_only = " 󰌾 "
-read_only_style = "bg:#769ff0 fg:#f7768e"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
 
 [git_branch]
-symbol = ""
-style = "bg:#394260 fg:#769ff0"
-format = "[ $symbol $branch ]($style)"
-
-[git_state]
-style = "bg:#394260 fg:#e0af68"
-format = '[\($state( $progress_current/$progress_total)\) ]($style)'
+symbol = ""
+style = "bg:color_aqua"
+format = '[[ $symbol $branch ](fg:color_dark bg:color_aqua)]($style)'
 
 [git_status]
-style = "bg:#394260 fg:#e0af68"
-format = "[($all_status$ahead_behind )]($style)"
-
-[status]
-disabled = false
-symbol = "✘ "
-style = "red"
-format = "[$symbol$status]($style) "
-
-[cmd_duration]
-min_time = 3_000
-style = "yellow"
-format = "[⏱ $duration]($style) "
-
-[jobs]
-symbol = "✦"
-style = "blue"
-format = "[$symbol$number]($style) "
+style = "bg:color_aqua"
+format = '[[($all_status$ahead_behind )](fg:color_dark bg:color_aqua)]($style)'
 
 [nodejs]
-symbol = " "
-style = "green"
-format = "[$symbol($version)]($style) "
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
 
-[python]
-symbol = " "
-style = "yellow"
-format = '[$symbol$pyenv_prefix($version)( \($virtualenv\))]($style) '
+[bun]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
+
+[c]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
 
 [rust]
-style = "red"
-format = "[$symbol($version)]($style) "
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
 
 [golang]
-style = "cyan"
-format = "[$symbol($version)]($style) "
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
+
+[php]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
 
 [java]
-style = "red"
-format = "[$symbol($version)]($style) "
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
+
+[jj_bookmark]
+symbol = ""
+style = "bg:color_aqua"
+format = '[[ $symbol $bookmark(@$remote)$diverged( \\(+$overflow_count others\\)) ](fg:color_dark bg:color_aqua)]($style)'
+
+[jj_status]
+style = "bg:color_aqua"
+format = '[[($all )](fg:color_dark bg:color_aqua)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
+
+[python]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_dark bg:color_blue)]($style)'
 
 [docker_context]
-style = "blue"
-format = "[$symbol$context]($style) "
+symbol = ""
+style = "bg:color_bg3"
+format = '[[ $symbol( $context) ](fg:color_cyan bg:color_bg3)]($style)'
+
+[conda]
+style = "bg:color_bg3"
+format = '[[ $symbol( $environment) ](fg:color_cyan bg:color_bg3)]($style)'
+
+[pixi]
+style = "bg:color_bg3"
+format = '[[ $symbol( $version)( $environment) ](fg:color_fg0 bg:color_bg3)]($style)'
 
 [time]
 disabled = false
-time_format = "%H:%M:%S"
-style = "bright-black"
-format = "[ $time]($style)"
+time_format = "%R"
+style = "bg:color_bg1"
+format = '[[  $time ](fg:color_fg0 bg:color_bg1)]($style)'
+
+[line_break]
+disabled = false
 
 [character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
+disabled = false
+success_symbol = '[](bold fg:color_green)'
+error_symbol = '[](bold fg:color_red)'
+vimcmd_symbol = '[](bold fg:color_green)'
+vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
+vimcmd_replace_symbol = '[](bold fg:color_purple)'
+vimcmd_visual_symbol = '[](bold fg:color_yellow)'
