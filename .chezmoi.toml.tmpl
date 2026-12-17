@@ -1,0 +1,6 @@
+{{- /* Asked once per macOS user on `chezmoi init`; answers are kept in ~/.config/chezmoi/chezmoi.toml */ -}}
+{{- $name  := promptStringOnce . "name"  "Git name (author of commits)" "leoyats" -}}
+{{- $email := promptStringOnce . "email" "Git email for this macOS user (personal or work)" -}}
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}

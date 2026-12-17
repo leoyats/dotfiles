@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Bootstrap a fresh Mac: Homebrew -> chezmoi (dotfiles) -> Brewfile (apps, CLI tools, zsh plugins)
+# Bootstrap a Mac (or a second macOS user on the same Mac):
+#   Homebrew -> chezmoi (dotfiles) -> Brewfile (apps, CLI tools, zsh plugins)
+# Homebrew is shared by every user of the Mac but owned by one of them. Only that
+# user installs packages; other users just get the dotfiles and use the shared tools.
 set -euo pipefail
 
 GITHUB_USER="leoyats"
@@ -15,20 +18,35 @@ if ! xcode-select -p >/dev/null 2>&1; then
   exit 1
 fi
 
-# 1. Homebrew
-if ! command -v brew >/dev/null 2>&1; then
+# 1. Homebrew — look for an existing install first (it may belong to another user)
+find_brew() {
+  local b
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    [[ -x "$b" ]] && { echo "$b"; return 0; }
+  done
+  return 1
+}
+if ! BREW="$(find_brew)"; then
   info "Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  BREW="$(find_brew)"
 fi
-# Put brew on PATH for this session (Apple Silicon or Intel)
-if [[ -x /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [[ -x /usr/local/bin/brew ]]; then
-  eval "$(/usr/local/bin/brew shellenv)"
-fi
+eval "$("$BREW" shellenv)"
 
-# 2. Dotfiles via chezmoi
-command -v chezmoi >/dev/null 2>&1 || brew install chezmoi
+BREW_OWNER="$(stat -f %Su "$HOMEBREW_PREFIX")"
+if [[ "$BREW_OWNER" == "$USER" ]]; then OWN_BREW=1; else OWN_BREW=0; fi
+(( OWN_BREW )) || info "Homebrew belongs to '$BREW_OWNER': using the shared tools, not installing packages from this user."
+
+# 2. Dotfiles via chezmoi (asks for your git name/email on the first run)
+if ! command -v chezmoi >/dev/null 2>&1; then
+  if (( OWN_BREW )); then
+    brew install chezmoi
+  else
+    info "Installing chezmoi into ~/.local/bin..."
+    sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+    export PATH="$HOME/.local/bin:$PATH"
+  fi
+fi
 if [[ -d "$HOME/.local/share/chezmoi/.git" ]]; then
   info "Updating dotfiles (chezmoi update)..."
   chezmoi update   # git pull + apply; asks before overwriting files you changed locally
@@ -38,9 +56,16 @@ else
 fi
 
 # 3. Apps, CLI tools, zsh plugins, Starship
-info "Installing everything from ~/.Brewfile..."
-if ! brew bundle --file="$HOME/.Brewfile"; then
-  warn "Some Brewfile entries failed. Run 'brew bundle --file=~/.Brewfile' again to see which."
+if (( OWN_BREW )); then
+  info "Installing everything from ~/.Brewfile..."
+  if ! brew bundle --file="$HOME/.Brewfile"; then
+    warn "Some Brewfile entries failed. Run 'brew bundle --file=~/.Brewfile' again to see which."
+  fi
+else
+  info "Checking that the shared Homebrew has everything from ~/.Brewfile..."
+  if ! brew bundle check --file="$HOME/.Brewfile" --no-upgrade >/dev/null 2>&1; then
+    warn "Some Brewfile entries are missing. Log in as '$BREW_OWNER' and run: brew bundle --file=~/.Brewfile"
+  fi
 fi
 
 info "Done. Open a new terminal window to load the new shell config."

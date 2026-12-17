@@ -34,6 +34,18 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor
 
 The script is safe to re-run: it skips whatever is already installed.
 
+## 👥 Second macOS user on the same Mac (e.g. work profile)
+
+Log in as that user and run the same one-liner. Homebrew and the apps are shared by the whole Mac,
+so the script only sets up the dotfiles:
+
+- asks once for the **git name and email** for this user (stored in `~/.config/chezmoi/chezmoi.toml`);
+- uses the shared Homebrew without installing anything (packages are installed from the account that owns `/opt/homebrew`);
+- `.zshrc` puts Homebrew on `PATH` by itself and trusts its completions even though another user owns them.
+
+Not synced on purpose: `gh auth login` and SSH keys, set them up per user.
+To pull later changes: `chezmoi update`.
+
 ## 🔁 Everyday use
 
 ```bash
@@ -50,4 +62,4 @@ brew bundle dump --file=~/.Brewfile --force --describe   # regenerate from what'
 
 ## 📁 What's tracked
 
-`.zshrc`, `.gitconfig`, `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi`, `btop`, `linearmouse`.
+`.zshrc`, `.gitconfig` (template: name/email per user), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi`, `btop`, `linearmouse`.

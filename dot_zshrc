@@ -2,8 +2,14 @@
 # Plain zsh, no framework: plugins come from Homebrew, the prompt from Starship.
 
 # ── PATH ──────────────────────────────────────────────────────────────
-: ${HOMEBREW_PREFIX:=/opt/homebrew}  # normally set by `brew shellenv` in ~/.zprofile
 typeset -U path fpath                # no duplicate entries
+# Homebrew on PATH even without `brew shellenv` in ~/.zprofile (e.g. a second macOS user).
+# Same variables brew shellenv sets, without spawning brew on every start.
+if [[ -z $HOMEBREW_PREFIX && -x /opt/homebrew/bin/brew ]]; then
+  export HOMEBREW_PREFIX=/opt/homebrew HOMEBREW_CELLAR=/opt/homebrew/Cellar HOMEBREW_REPOSITORY=/opt/homebrew
+  path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
+fi
+: ${HOMEBREW_PREFIX:=/opt/homebrew}
 path=("$HOME/.local/bin" $path "$HOME/.lmstudio/bin")
 fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
@@ -44,12 +50,15 @@ zmodload zsh/complist
 autoload -Uz compinit
 # Full rebuild (with the security check) at most once a day; otherwise reuse the dump.
 _zdump_old=( "$ZSH_COMPDUMP"(N.mh+24) )   # non-empty if the dump is older than 24 h
+# Homebrew owned by another macOS user on this Mac: zsh would call its completion
+# folders "insecure" and skip them, so trust them explicitly (-u) instead of ignoring (-i).
+if [[ -O $HOMEBREW_PREFIX ]]; then _cflag=-i; else _cflag=-u; fi
 if (( ${#_zdump_old} )) || [[ ! -s $ZSH_COMPDUMP ]]; then
-  compinit -i -d "$ZSH_COMPDUMP"
+  compinit $_cflag -d "$ZSH_COMPDUMP"
 else
   compinit -C -d "$ZSH_COMPDUMP"
 fi
-unset _zdump_old
+unset _zdump_old _cflag
 setopt COMPLETE_IN_WORD ALWAYS_TO_END
 zstyle ':completion:*' menu select                                  # arrow-key menu
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'  # case-insensitive, fuzzy-ish
