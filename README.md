@@ -16,7 +16,7 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor
 | :--- | :--- | :--- |
 | **Bootstrap** | [`install.sh`](install.sh) | Installs Homebrew, Oh My Zsh + plugins, applies dotfiles, runs the Brewfile |
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
-| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks and VS Code extensions from `~/.Brewfile` |
+| **Packages** | [Homebrew](https://brew.sh) | Formulae and casks from `~/.Brewfile` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
 | **Editor** | [Zed](https://zed.dev/) | Local models via LM Studio |
 | **Shell** | Zsh + Oh My Zsh + Powerlevel10k | autosuggestions, syntax highlighting, zoxide, fzf |

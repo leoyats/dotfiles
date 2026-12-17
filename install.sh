@@ -55,7 +55,7 @@ else
   chezmoi init --apply "$GITHUB_USER"
 fi
 
-# 4. Apps, CLI tools, VS Code extensions
+# 4. Apps and CLI tools
 info "Installing everything from ~/.Brewfile..."
 if ! brew bundle --file="$HOME/.Brewfile"; then
   warn "Some Brewfile entries failed. Run 'brew bundle --file=~/.Brewfile' again to see which."
