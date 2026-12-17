@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bootstrap a fresh Mac: Homebrew -> Oh My Zsh + plugins -> chezmoi -> Brewfile
+# Bootstrap a fresh Mac: Homebrew -> chezmoi (dotfiles) -> Brewfile (apps, CLI tools, zsh plugins)
 set -euo pipefail
 
 GITHUB_USER="leoyats"
@@ -27,24 +27,7 @@ elif [[ -x /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# 2. Oh My Zsh + plugins (the .zshrc depends on them; Starship comes from the Brewfile)
-if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
-  info "Installing Oh My Zsh..."
-  RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
-    "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-fi
-ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
-
-clone_if_missing() { # <repo> <dest>
-  if [[ ! -d "$2" ]]; then
-    info "Cloning $1..."
-    git clone --depth=1 "https://github.com/$1.git" "$2"
-  fi
-}
-clone_if_missing zsh-users/zsh-autosuggestions      "$ZSH_CUSTOM/plugins/zsh-autosuggestions"
-clone_if_missing zsh-users/zsh-syntax-highlighting  "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
-
-# 3. Dotfiles via chezmoi
+# 2. Dotfiles via chezmoi
 command -v chezmoi >/dev/null 2>&1 || brew install chezmoi
 if [[ -d "$HOME/.local/share/chezmoi/.git" ]]; then
   info "Updating dotfiles (chezmoi update)..."
@@ -54,7 +37,7 @@ else
   chezmoi init --apply "$GITHUB_USER"
 fi
 
-# 4. Apps and CLI tools
+# 3. Apps, CLI tools, zsh plugins, Starship
 info "Installing everything from ~/.Brewfile..."
 if ! brew bundle --file="$HOME/.Brewfile"; then
   warn "Some Brewfile entries failed. Run 'brew bundle --file=~/.Brewfile' again to see which."

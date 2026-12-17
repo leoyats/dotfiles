@@ -14,12 +14,12 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor
 
 | Category | Tool | Description |
 | :--- | :--- | :--- |
-| **Bootstrap** | [`install.sh`](install.sh) | Installs Homebrew, Oh My Zsh + plugins, applies dotfiles, runs the Brewfile |
+| **Bootstrap** | [`install.sh`](install.sh) | Installs Homebrew, applies dotfiles, runs the Brewfile |
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
 | **Packages** | [Homebrew](https://brew.sh) | Formulae and casks from `~/.Brewfile` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
 | **Editor** | [Zed](https://zed.dev/) | Local models via LM Studio |
-| **Shell** | Zsh + Oh My Zsh | autosuggestions, syntax highlighting, zoxide, fzf |
+| **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, Oh My Zsh–style git aliases |
 | **Prompt** | [Starship](https://starship.rs/) | Two-line Tokyo Night prompt, config in `~/.config/starship.toml` |
 | **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image/video/PDF previews |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
