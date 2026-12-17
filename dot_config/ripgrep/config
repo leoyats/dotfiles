@@ -1,0 +1,9 @@
+# ~/.config/ripgrep/config (loaded via RIPGREP_CONFIG_PATH in ~/.zshrc)
+# Case-insensitive unless the pattern has an uppercase letter
+--smart-case
+# Search hidden files too (.github, .env.example, …) but never inside .git
+--hidden
+--glob=!.git/
+# Don't flood the screen with minified one-line files
+--max-columns=200
+--max-columns-preview

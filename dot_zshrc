@@ -122,7 +122,23 @@ export VISUAL="$EDITOR"
 # ── Tools ─────────────────────────────────────────────────────────────
 (( $+commands[bat] ))    && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"   # z <dir>, zi = interactive
-(( $+commands[fzf] ))    && source <(fzf --zsh)          # Ctrl-R history, Ctrl-T files, Alt-C cd
+export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
+
+# fzf — Ctrl-R history, Ctrl-T files, Alt-C cd. Terminal colors (--color=16) so it
+# follows Ghostty's light/dark theme; fd for file lists; bat previews.
+if (( $+commands[fzf] )); then
+  export FZF_DEFAULT_OPTS="--height=60% --layout=reverse --border=rounded --color=16"
+  if (( $+commands[fd] )); then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+    _fzf_compgen_path() { fd --hidden --follow --exclude .git . "$1"; }   # for **<Tab>
+    _fzf_compgen_dir()  { fd --type d --hidden --follow --exclude .git . "$1"; }
+  fi
+  (( $+commands[bat] )) && export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range=:300 {}' --preview-window=right,60%"
+  export FZF_ALT_C_OPTS="--preview 'ls -la {} | head -60'"
+  source <(fzf --zsh)
+fi
 
 # y — open Yazi and cd into the folder you left it in
 y() {

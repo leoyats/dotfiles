@@ -31,6 +31,17 @@
 [help]
 	autocorrect = prompt
 
+{{- if lookPath "delta" }}
+# delta: syntax-highlighted diffs (only when it's installed, so git never breaks)
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true        # n / N jump between files in a diff
+	line-numbers = true
+{{- end }}
+
 [credential]
 	helper = osxkeychain
 [credential "https://github.com"]
@@ -39,3 +50,21 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
+
+{{- /* Sign commits with the SSH key if this macOS user has one (GitHub shows "Verified"). */ -}}
+{{- $signKey := "" -}}
+{{- range list "id_ed25519.pub" "id_ecdsa.pub" "id_rsa.pub" -}}
+{{-   $p := joinPath $.chezmoi.homeDir ".ssh" . -}}
+{{-   if and (not $signKey) (stat $p) -}}{{ $signKey = $p }}{{ end -}}
+{{- end -}}
+{{- if $signKey }}
+
+[gpg]
+	format = ssh
+[user]
+	signingkey = {{ $signKey }}
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+{{- end }}

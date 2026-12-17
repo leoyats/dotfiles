@@ -1,0 +1,9 @@
+# ~/.config/bat/config
+# Use the terminal's own 16 colors: follows Ghostty's TokyoNight / TokyoNight Day switch
+--theme=ansi
+# Line numbers, git change markers in the gutter, file name header
+--style=numbers,changes,header
+--italic-text=always
+# Syntax for files bat can't guess
+--map-syntax=*Brewfile:Ruby
+--map-syntax=".chezmoiignore:Git Ignore"

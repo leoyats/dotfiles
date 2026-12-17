@@ -68,4 +68,7 @@ else
   fi
 fi
 
+# 4. Re-apply: some configs switch features on only when the tool is installed (e.g. delta in git)
+chezmoi apply
+
 info "Done. Open a new terminal window to load the new shell config."

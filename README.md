@@ -62,4 +62,6 @@ brew bundle dump --file=~/.Brewfile --force --describe   # regenerate from what'
 
 ## 📁 What's tracked
 
-`.zshrc`, `.gitconfig` (template: name/email per user), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi`, `btop`, `linearmouse`.
+`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `yt-dlp`, `linearmouse`.
+
+Yazi plugins (git status, smart-enter, full-border, chmod) aren't stored in the repo: install them with `ya pkg install`.

@@ -1,0 +1,20 @@
+# ~/.config/yt-dlp/config — applied to every yt-dlp run (skip with --ignore-config)
+
+# Save to ~/Downloads as "Title [id].ext"
+--paths ~/Downloads
+--output "%(title)s [%(id)s].%(ext)s"
+
+# Best quality that plays everywhere (QuickTime, iPhone): H.264/AAC in MP4.
+# Falls back to the best available (e.g. 4K VP9/AV1) when there's no MP4 version.
+--format "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b"
+--merge-output-format mp4
+
+# Put title, chapters, cover and subtitles inside the file
+--embed-metadata
+--embed-chapters
+--embed-thumbnail
+--sub-langs "uk,en.*"
+--embed-subs
+
+# File date = when it was downloaded, not when the video was uploaded
+--no-mtime

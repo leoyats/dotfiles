@@ -1,6 +1,8 @@
 # ~/.config/yazi/yazi.toml — syntax for current Yazi ([mgr], url = …, %s)
 # Image, video, PDF and archive previews are built in (they use the ffmpeg,
-# poppler and sevenzip installed by the Brewfile), so no [plugin] block is needed.
+# poppler and sevenzip installed by the Brewfile).
+# Plugins (git, smart-enter, full-border, chmod) are listed in package.toml:
+# install them on a new machine with `ya pkg install`, update with `ya pkg upgrade`.
 
 [mgr]
 # [parent, current, preview] — preview gets 5/8 of the width
@@ -40,4 +42,11 @@ prepend_rules = [
   { url = "*.toml", use = [ "edit", "reveal" ] },
   { url = "*.md",   use = [ "edit", "reveal" ] },
   { url = "*.txt",  use = [ "edit", "reveal" ] },
+]
+
+[plugin]
+# git.yazi: show each file's git status in the list
+prepend_fetchers = [
+  { url = "*",  run = "git", group = "git" },
+  { url = "*/", run = "git", group = "git" },
 ]
