@@ -1,5 +1,3 @@
 # Repo-only files: do not copy them into $HOME
 README.md
 install.sh
-# Archived: WezTerm replaced by Ghostty. Remove this line to bring the config back.
-.wezterm.lua

@@ -51,4 +51,3 @@ brew bundle dump --file=~/.Brewfile --force --describe   # regenerate from what'
 ## 📁 What's tracked
 
 `.zshrc`, `.gitconfig`, `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi`, `btop`, `linearmouse`.
-`dot_wezterm.lua` is kept in the repo as an archive and is not applied (see `.chezmoiignore`).
