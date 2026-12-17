@@ -1,27 +1,21 @@
 # ~/.config/yazi/theme.toml
-# Use ANSI color names to stay compatible with WezTerm's Light/Dark themes
+# ANSI color names, so it follows Ghostty's TokyoNight / TokyoNight Day switch
 
-[manager]
-# Active file selection
-# 'reset' uses the terminal's default, 'blue' maps to Tokyo Night's blue
-hovered         = { fg = "black", bg = "blue", bold = true }
-# Selection in the preview column
-preview_hovered = { fg = "black", bg = "magenta" }
+[indicator]
+current = { fg = "black", bg = "blue", bold = true }   # hovered file
+preview = { fg = "black", bg = "magenta" }             # hovered item in preview
 
-[border]
-# Uses the terminal's predefined bright black (usually a grey)
-modifier = { fg = "bright-black" }
+[mgr]
+border_style = { fg = "bright-black" }
 
-[status]
-# Status bar - 'reversed' is a great trick for adaptivity
-main = { fg = "white", bg = "black" }
+[mode]
+normal_main = { fg = "black", bg = "blue", bold = true }
 
 [filetype]
-# Colors for different file categories using standard names
 rules = [
-    { mime = "image/*", fg = "cyan" },       # Maps to greenish/cyan in both themes
-    { mime = "video/*", fg = "yellow" },     # Maps to orange/yellow
-    { mime = "audio/*", fg = "magenta" },    # Maps to pink/purple
-    { mime = "application/zip", fg = "red" },# Maps to red
-    { mime = "application/x-tar", fg = "red" },
+  { mime = "image/*",           fg = "cyan" },
+  { mime = "video/*",           fg = "yellow" },
+  { mime = "audio/*",           fg = "magenta" },
+  { mime = "application/zip",   fg = "red" },
+  { mime = "application/x-tar", fg = "red" },
 ]

@@ -52,6 +52,8 @@ cask "djview"
 cask "double-commander"
 # Run Stable Diffusion locally
 cask "draw-things"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Web browser
 cask "google-chrome"
 # Client for the Google Drive storage service
@@ -88,12 +90,12 @@ cask "telegram"
 cask "viber"
 # Open-source code editor
 cask "visual-studio-code"
-# GPU-accelerated cross-platform terminal emulator and multiplexer
-cask "wezterm"
 # Native desktop client for WhatsApp
 cask "whatsapp"
 # Photo viewer, image manager, image resiser and more
 cask "xnviewmp"
+# Multiplayer code editor
+cask "zed"
 vscode "davidanson.vscode-markdownlint"
 vscode "dbaeumer.vscode-eslint"
 vscode "google.geminicodeassist"

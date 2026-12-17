@@ -1,0 +1,41 @@
+[user]
+	name = leoyats
+	email = leoyats@gmail.com
+
+[init]
+	defaultBranch = main
+[core]
+	# Faster `git status` in big repos (built-in macOS file watcher)
+	fsmonitor = true
+	untrackedCache = true
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+[push]
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = -version:refname
+[help]
+	autocorrect = prompt
+
+[credential]
+	helper = osxkeychain
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential

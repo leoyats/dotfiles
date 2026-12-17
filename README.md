@@ -1,12 +1,12 @@
 # 💻 leoyats' Dotfiles 🚀
 
-![macOS](https://img.shields.io/badge/OS-macOS%20Sequoia-000000?style=for-the-badge&logo=apple)
+![macOS](https://img.shields.io/badge/OS-macOS-000000?style=for-the-badge&logo=apple)
 ![Shell](https://img.shields.io/badge/Shell-Zsh-blue?style=for-the-badge&logo=zsh)
-![Terminal](https://img.shields.io/badge/Terminal-WezTerm-black?style=for-the-badge&logo=wezterm)
+![Terminal](https://img.shields.io/badge/Terminal-Ghostty-black?style=for-the-badge)
 ![Package Manager](https://img.shields.io/badge/Managed%20by-Homebrew-ffde00?style=for-the-badge&logo=homebrew)
 
-My personal development environment for **macOS**. 
-A fully automated "Zero-to-Hero" setup: from core system utilities and GUI apps to VS Code extensions, all managed via Homebrew and kept in sync with chezmoi.
+My personal development environment for **macOS** (Apple Silicon).
+One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor config, all managed with Homebrew and kept in sync with chezmoi.
 
 ---
 
@@ -14,27 +14,40 @@ A fully automated "Zero-to-Hero" setup: from core system utilities and GUI apps 
 
 | Category | Tool | Description |
 | :--- | :--- | :--- |
-| **Automation** | [Bootstrap Script](https://github.com/leoyats/dotfiles/blob/main/install.sh) | One-command setup for fresh systems |
-| **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Secure dotfiles manager for tracking and syncing configs |
-| **Package Management** | [Homebrew](https://brew.sh) | Automated installation of **Formulae, Casks & VS Code Extensions** |
-| **Terminal** | [WezTerm](https://wezfurlong.org/wezterm/) | GPU-accelerated terminal emulator with Lua configuration |
-| **Shell** | [Zsh](https://www.zsh.org/) + P10k | Powerlevel10k theme with autosuggestions & highlighting |
-| **File Manager** | [Yazi](https://yazi-rs.github.io/) | Blazing fast terminal file manager written in Rust |
-| **Monitoring** | [btop](https://github.com/aristocratos/btop) | Modern and informative system resource monitor |
+| **Bootstrap** | [`install.sh`](install.sh) | Installs Homebrew, Oh My Zsh + plugins, applies dotfiles, runs the Brewfile |
+| **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
+| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks and VS Code extensions from `~/.Brewfile` |
+| **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
+| **Editor** | [Zed](https://zed.dev/) | Local models via LM Studio |
+| **Shell** | Zsh + Oh My Zsh + Powerlevel10k | autosuggestions, syntax highlighting, zoxide, fzf |
+| **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image/video/PDF previews |
+| **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
 
 ---
 
-## ✨ Features
-* **One-Click Setup:** A master bootstrap script that installs Homebrew, chezmoi, and all your apps in one go.
-* **Full App Library:** Managed via `Brewfile` — installs everything from CLI tools (`bat`, `fzf`, `zoxide`) to GUI apps (Chrome, VS Code, Telegram).
-* **VS Code Sync:** Essential extensions (Jupyter, Python, Markdown, Gemini) are automatically installed.
-* **Modern Workflow:** Highly optimized for speed, aesthetics, and efficiency on Apple Silicon.
-
----
-
-## 🚀 Quick Start (One-line install)
-
-To bootstrap this entire environment on a fresh macOS machine, simply open your terminal and run:
+## 🚀 Quick start (fresh Mac)
 
 ```bash
-/bin/bash -c "$(curl -fsSL [https://raw.githubusercontent.com/leoyats/dotfiles/main/install.sh](https://raw.githubusercontent.com/leoyats/dotfiles/main/install.sh))"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/leoyats/dotfiles/main/install.sh)"
+```
+
+The script is safe to re-run: it skips whatever is already installed.
+
+## 🔁 Everyday use
+
+```bash
+chezmoi edit ~/.zshrc        # edit a tracked file (source copy)
+chezmoi add ~/.config/foo    # start tracking a new config
+chezmoi diff                 # see what apply would change
+chezmoi apply                # write changes to $HOME
+chezmoi cd                   # jump to the repo, then commit & push
+
+brew bundle --file=~/.Brewfile                     # install anything missing
+brew bundle cleanup --file=~/.Brewfile             # list what's installed but not in the Brewfile
+brew bundle dump --file=~/.Brewfile --force --describe   # regenerate from what's installed
+```
+
+## 📁 What's tracked
+
+`.zshrc`, `.p10k.zsh`, `.gitconfig`, `.Brewfile`, and under `~/.config`: `ghostty`, `zed`, `git`, `yazi`, `btop`, `linearmouse`.
+`dot_wezterm.lua` is kept in the repo as an archive and is not applied (see `.chezmoiignore`).

@@ -1,0 +1,64 @@
+{
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "tree_view": true,
+    "dock": "left"
+  },
+  "icon_theme": "Catppuccin Frappé",
+  "project_panel": {
+    "folder_indicator": "both",
+    "default_width": 240.0,
+    "dock": "left"
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "ultracode": true,
+        "effort": "default",
+        "model": "opus",
+        "mode": "bypassPermissions"
+      },
+      "type": "registry"
+    }
+  },
+  "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "dock": "right",
+    "default_model": {
+      "provider": "lmstudio",
+      "model": "qwen/qwen3.8-27b",
+      "enable_thinking": false
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "base_keymap": "Zed",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark"
+  },
+  "language_models": {
+    "openai_compatible": {
+      "LM Studio": {
+        "api_url": "http://localhost:1234/v1",
+        "available_models": [
+          {
+            "name": "qwen/qwen3.8-27b",
+            "display_name": "Qwen 27B (LM Studio)",
+            "max_tokens": 16384
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# --- Тема та автоматичне перемикання Light/Dark ---
+theme = dark:TokyoNight,light:TokyoNight Day
+
+# --- Шрифт та типографіка ---
+font-family = MesloLGS NF
+font-size = 15
+adjust-cell-height = 10%
+font-thicken = true
+
+# --- Відступи (Padding) ---
+window-padding-x = 6
+window-padding-y = 6
+
+# --- Прозорість та розмиття (Glass / macOS Blur) ---
+background-opacity = 0.85
+background-blur-radius = 40
+
+# --- macOS Світлофори (Titlebar) ---
+# Робить смугу прозорою, зберігаючи світлофорні кнопки закриття/згортання
+macos-titlebar-style = transparent
+
+# --- Курсор ---
+cursor-style = bar
+cursor-style-blink = true
+
+# --- Підтвердження при закритті ---
+# true = питає лише якщо в терміналі щось запущено (на голому промпті закриває одразу)
+confirm-close-surface = true
+
+# Автоматично закривати Ghostty повністю при закритті останнього вікна
+quit-after-last-window-closed = true
