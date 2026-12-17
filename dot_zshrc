@@ -1,11 +1,5 @@
 # ~/.zshrc — managed by chezmoi (edit with: chezmoi edit ~/.zshrc)
 
-# Powerlevel10k instant prompt. Keep at the top; anything that prints or
-# asks for input must go above this block.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # ── PATH ──────────────────────────────────────────────────────────────
 typeset -U path                      # no duplicate entries
 path=("$HOME/.local/bin" $path "$HOME/.lmstudio/bin")
@@ -26,7 +20,7 @@ fi
 
 # ── Oh My Zsh ─────────────────────────────────────────────────────────
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME=""                       # prompt comes from Starship (end of file)
 # Keep completion dumps out of $HOME
 ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${HOST}-${ZSH_VERSION}"
 [[ -d "${ZSH_COMPDUMP:h}" ]] || mkdir -p "${ZSH_COMPDUMP:h}"
@@ -76,5 +70,5 @@ alias brewup='brew update && brew bundle --file=~/.Brewfile && brew upgrade && b
 # Machine-specific or secret settings (not tracked by chezmoi)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
-# Powerlevel10k prompt config (run `p10k configure` to change it)
-[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+# Prompt: Starship (config: ~/.config/starship.toml). Keep this last.
+(( $+commands[starship] )) && eval "$(starship init zsh)"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bootstrap a fresh Mac: Homebrew -> Oh My Zsh + p10k + plugins -> chezmoi -> Brewfile
+# Bootstrap a fresh Mac: Homebrew -> Oh My Zsh + plugins -> chezmoi -> Brewfile
 set -euo pipefail
 
 GITHUB_USER="leoyats"
@@ -27,7 +27,7 @@ elif [[ -x /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# 2. Oh My Zsh + Powerlevel10k + plugins (the .zshrc depends on them)
+# 2. Oh My Zsh + plugins (the .zshrc depends on them; Starship comes from the Brewfile)
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
   info "Installing Oh My Zsh..."
   RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
@@ -41,7 +41,6 @@ clone_if_missing() { # <repo> <dest>
     git clone --depth=1 "https://github.com/$1.git" "$2"
   fi
 }
-clone_if_missing romkatv/powerlevel10k              "$ZSH_CUSTOM/themes/powerlevel10k"
 clone_if_missing zsh-users/zsh-autosuggestions      "$ZSH_CUSTOM/plugins/zsh-autosuggestions"
 clone_if_missing zsh-users/zsh-syntax-highlighting  "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 

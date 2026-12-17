@@ -1,0 +1,118 @@
+"$schema" = "https://starship.rs/config-schema.json"
+# ~/.config/starship.toml — managed by chezmoi (chezmoi edit ~/.config/starship.toml)
+# Same layout as the old Powerlevel10k setup: two lines in a frame,
+# powerline segments on the left (OS → folder → git), status/duration/langs/time on the right.
+# Tokyo Night colors; the segments carry their own background, so they read
+# the same in Ghostty's light and dark themes.
+
+add_newline = true
+command_timeout = 1000
+
+format = """
+[╭─](bright-black)\
+[](fg:#a3aed2)\
+$os\
+[](fg:#a3aed2 bg:#769ff0)\
+$directory\
+[](fg:#769ff0 bg:#394260)\
+$git_branch\
+$git_state\
+$git_status\
+[](fg:#394260)\
+$fill\
+$status\
+$cmd_duration\
+$jobs\
+$nodejs\
+$python\
+$rust\
+$golang\
+$java\
+$docker_context\
+$time
+[╰─](bright-black)$character"""
+
+[fill]
+symbol = " "
+
+[os]
+disabled = false
+style = "bg:#a3aed2 fg:#090c0c"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Macos = ""
+
+[directory]
+style = "bg:#769ff0 fg:#e3e5e5 bold"
+format = "[ $path ]($style)[$read_only]($read_only_style)"
+truncation_length = 4
+truncation_symbol = "…/"
+truncate_to_repo = true
+read_only = " 󰌾 "
+read_only_style = "bg:#769ff0 fg:#f7768e"
+
+[git_branch]
+symbol = ""
+style = "bg:#394260 fg:#769ff0"
+format = "[ $symbol $branch ]($style)"
+
+[git_state]
+style = "bg:#394260 fg:#e0af68"
+format = '[\($state( $progress_current/$progress_total)\) ]($style)'
+
+[git_status]
+style = "bg:#394260 fg:#e0af68"
+format = "[($all_status$ahead_behind )]($style)"
+
+[status]
+disabled = false
+symbol = "✘ "
+style = "red"
+format = "[$symbol$status]($style) "
+
+[cmd_duration]
+min_time = 3_000
+style = "yellow"
+format = "[⏱ $duration]($style) "
+
+[jobs]
+symbol = "✦"
+style = "blue"
+format = "[$symbol$number]($style) "
+
+[nodejs]
+symbol = " "
+style = "green"
+format = "[$symbol($version)]($style) "
+
+[python]
+symbol = " "
+style = "yellow"
+format = '[$symbol$pyenv_prefix($version)( \($virtualenv\))]($style) '
+
+[rust]
+style = "red"
+format = "[$symbol($version)]($style) "
+
+[golang]
+style = "cyan"
+format = "[$symbol($version)]($style) "
+
+[java]
+style = "red"
+format = "[$symbol($version)]($style) "
+
+[docker_context]
+style = "blue"
+format = "[$symbol$context]($style) "
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+style = "bright-black"
+format = "[ $time]($style)"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"

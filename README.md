@@ -19,7 +19,8 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor
 | **Packages** | [Homebrew](https://brew.sh) | Formulae and casks from `~/.Brewfile` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
 | **Editor** | [Zed](https://zed.dev/) | Local models via LM Studio |
-| **Shell** | Zsh + Oh My Zsh + Powerlevel10k | autosuggestions, syntax highlighting, zoxide, fzf |
+| **Shell** | Zsh + Oh My Zsh | autosuggestions, syntax highlighting, zoxide, fzf |
+| **Prompt** | [Starship](https://starship.rs/) | Two-line Tokyo Night prompt, config in `~/.config/starship.toml` |
 | **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image/video/PDF previews |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
 
@@ -49,5 +50,5 @@ brew bundle dump --file=~/.Brewfile --force --describe   # regenerate from what'
 
 ## 📁 What's tracked
 
-`.zshrc`, `.p10k.zsh`, `.gitconfig`, `.Brewfile`, and under `~/.config`: `ghostty`, `zed`, `git`, `yazi`, `btop`, `linearmouse`.
+`.zshrc`, `.gitconfig`, `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi`, `btop`, `linearmouse`.
 `dot_wezterm.lua` is kept in the repo as an archive and is not applied (see `.chezmoiignore`).
