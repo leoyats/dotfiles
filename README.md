@@ -22,7 +22,8 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and config
 | **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | Installed into `~/Applications`; settings aren't tracked here |
 | **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, lazy-loaded nvm, Oh My Zsh–style git aliases |
 | **Prompt** | [Starship](https://starship.rs/) | Two-line Tokyo Night prompt, config in `~/.config/starship.toml` |
-| **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs, GitHub login, SSH commit signing |
+| **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs (two columns on wide windows), GitHub login, SSH commit signing |
+| **Git UI** | [lazygit](https://github.com/jesseduffield/lazygit) | `lg`: browse changes file by file, stage, commit, push; diffs rendered by delta |
 | **CLI** | [bat](https://github.com/sharkdp/bat), [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep), [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Everyday file viewing, search and downloads |
 | **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image/video/PDF previews |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
@@ -40,7 +41,7 @@ Sign in to the App Store first, otherwise the `mas` apps in the Brewfile can't b
 
 What the script doesn't do:
 
-1. Install the **MesloLGS NF** font, which Ghostty uses (Starship needs its icons).
+1. Install the **MesloLGS NF** font, which the Ghostty config uses (without it Ghostty falls back to its built-in font).
 2. Install the Yazi plugins: `ya pkg install`.
 3. Log in to GitHub: `gh auth login`.
 4. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
@@ -81,6 +82,6 @@ Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads
 
 ## 📁 What's tracked
 
-`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `yt-dlp`, `linearmouse`.
+`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse`.
 
 Yazi plugins (git status, smart-enter, full-border, chmod) aren't stored in the repo, only listed in `package.toml`.

@@ -40,6 +40,16 @@
 [delta]
 	navigate = true        # n / N jump between files in a diff
 	line-numbers = true
+	side-by-side = hunk,130    # two columns for changed lines, only if there are 130+ columns
+	syntax-theme = ansi    # terminal colors: follows Ghostty's light/dark theme
+	hyperlinks = true      # Cmd-click a line number to open it in Zed
+	hyperlinks-file-link-format = "zed://file{path}:{line}"
+	file-style = bold blue
+	file-decoration-style = blue ul
+	hunk-header-style = line-number syntax
+	hunk-header-decoration-style = none
+[delta "light-bg"]
+	light = true           # turned on by `lg` (~/.zshrc) when macOS is in light mode
 {{- end }}
 
 [credential]

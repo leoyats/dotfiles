@@ -140,6 +140,16 @@ if (( $+commands[fzf] )); then
   source <(fzf --zsh)
 fi
 
+# lg — lazygit. Inside it delta can't detect the terminal background, so tell it when macOS is light.
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"   # default on macOS is ~/Library/Application Support
+lg() {
+  if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == Dark ]]; then
+    lazygit "$@"
+  else
+    DELTA_FEATURES="+light-bg" lazygit "$@"
+  fi
+}
+
 # y — open Yazi and cd into the folder you left it in
 y() {
   local tmp="$(mktemp -t yazi-cwd.XXXXXX)" cwd

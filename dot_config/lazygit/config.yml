@@ -1,0 +1,13 @@
+# ~/.config/lazygit/config.yml (found via LG_CONFIG_FILE in ~/.zshrc) — start with `lg`
+gui:
+  nerdFontsVersion: "3"
+  sidePanelWidth: 0.25   # more room for the diff
+
+git:
+  pagers:
+    # Colors and columns come from [delta] in ~/.gitconfig.
+    # Click a line number in the diff to open that line in the editor.
+    - pager: delta --paging=never --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+
+os:
+  editPreset: zed
