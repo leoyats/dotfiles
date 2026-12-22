@@ -57,7 +57,7 @@ chezmoi cd                   # jump to the repo, then commit & push
 
 brew bundle --file=~/.Brewfile                     # install anything missing
 brew bundle cleanup --file=~/.Brewfile             # list what's installed but not in the Brewfile
-brew bundle dump --file=~/.Brewfile --force --describe   # regenerate from what's installed
+brew bundle dump --file=~/.Brewfile --force   # regenerate from what's installed
 ```
 
 ## 📁 What's tracked

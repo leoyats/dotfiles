@@ -1,3 +1,4 @@
+tap "cristipufu/tap"
 # Aquarium animation in ASCII art
 brew "asciiquarium"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -8,6 +9,8 @@ brew "btop"
 brew "cbonsai"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
+# Viewer for the DjVu image format
+brew "djview4"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
@@ -30,21 +33,29 @@ brew "imagemagick"
 brew "jq"
 # Lava lamp simulation using metaballs in the terminal
 brew "lavat"
+# Mac App Store command-line interface
+brew "mas"
+# Manage multiple Node.js versions
+brew "nvm"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
+# SMART hard drive monitoring
+brew "smartmontools"
 # Cross-shell prompt for astronauts
 brew "starship"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Fish shell like fast/unobtrusive autosuggestions for zsh
+# Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
@@ -52,24 +63,32 @@ brew "zsh-syntax-highlighting"
 cask "adguard"
 # Menu bar tool to limit maximum charging percentage
 cask "aldente"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
-# DjVu viewer and browser plugin
-cask "djview"
-# File manager with two panels
-cask "double-commander"
+# Android SDK component
+cask "android-platform-tools"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# Terminal-based AI coding assistant
+cask "claude-code@latest"
 # Run Stable Diffusion locally
 cask "draw-things"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
+# Folder comparison and synchronization software
+cask "freefilesync"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Web browser
 cask "google-chrome"
 # Client for the Google Drive storage service
 cask "google-drive"
-# Native desktop AI assistant from Google
-cask "google-gemini"
+# Chromium-based web browser
+cask "helium-browser"
 # Free and open-source media player
 cask "iina"
+# Media system
+cask "jellyfin"
+# Jellyfin desktop client
+cask "jellyfin-media-player"
 # Menu bar manager
 cask "jordanbaird-ice"
 # File archiver
@@ -80,25 +99,53 @@ cask "linearmouse"
 cask "lm-studio"
 # Open-source firewall to block unknown outgoing connections
 cask "lulu"
+# Screenshot and screen recording tool
+cask "macshot"
+# Meet, chat, call, and collaborate in just one place
+cask "microsoft-teams"
 # Smooths scrolling and set mouse scroll directions independently
 cask "mos"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Replacement for Docker Desktop
+cask "orbstack"
 # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "pearcleaner"
 # Peer to peer Bitorrent client
 cask "qbittorrent"
+# Imaging utility to install operating systems to a microSD card
+cask "raspberry-pi-imager"
+# Open source virtual/remote desktop application
+cask "rustdesk"
 # Music streaming service
 cask "spotify"
 # Video game digital distribution service
 cask "steam"
+cask "cristipufu/tap/strata", trusted: true
 # Messaging app with a focus on speed and security
 cask "telegram"
 # Calling and messaging application focusing on security
 cask "viber"
+# Application launcher and command palette
+cask "vicinae"
+# JavaScript IDE
+cask "webstorm", args: { appdir: "~/Applications" }
 # Native desktop client for WhatsApp
 cask "whatsapp"
-# Photo viewer, image manager, image resiser and more
+# Photo viewer and image manager
 cask "xnviewmp"
 # Multiplayer code editor
 cask "zed"
+mas "AdGuard Mini", id: 1440147259
+mas "Amphetamine", id: 937984704
+mas "Blackmagic Disk Speed Test", id: 425264550
+mas "FBReader", id: 1067172178
+mas "Folder Preview", id: 6698876601
+mas "KeePassium", id: 1435127111
+mas "Numbers", id: 361304891
+mas "Pages", id: 361309726
+mas "Pine Player", id: 1112075769
+mas "RunCat", id: 1429033973
+npm "@angular/cli"
+npm "@fission-ai/openspec"
+npm "corepack"
