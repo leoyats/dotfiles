@@ -6,7 +6,7 @@
 ![Package Manager](https://img.shields.io/badge/Managed%20by-Homebrew-ffde00?style=for-the-badge&logo=homebrew)
 
 My personal development environment for **macOS** (Apple Silicon).
-One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor config, all managed with Homebrew and kept in sync with chezmoi.
+One command takes a fresh Mac to a working setup: CLI tools, GUI apps and configs, installed with Homebrew and kept in sync with chezmoi.
 
 ---
 
@@ -16,11 +16,14 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor
 | :--- | :--- | :--- |
 | **Bootstrap** | [`install.sh`](install.sh) | Installs Homebrew, applies dotfiles, runs the Brewfile |
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
-| **Packages** | [Homebrew](https://brew.sh) | Formulae and casks from `~/.Brewfile` |
+| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps and global npm packages from `~/.Brewfile` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
-| **Editor** | [Zed](https://zed.dev/) | Local models via LM Studio |
-| **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, Oh My Zsh–style git aliases |
+| **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; local models via LM Studio, Claude as an external agent |
+| **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | Installed into `~/Applications`; settings aren't tracked here |
+| **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, lazy-loaded nvm, Oh My Zsh–style git aliases |
 | **Prompt** | [Starship](https://starship.rs/) | Two-line Tokyo Night prompt, config in `~/.config/starship.toml` |
+| **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs, GitHub login, SSH commit signing |
+| **CLI** | [bat](https://github.com/sharkdp/bat), [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep), [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Everyday file viewing, search and downloads |
 | **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image/video/PDF previews |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
 
@@ -33,6 +36,14 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and editor
 ```
 
 The script is safe to re-run: it skips whatever is already installed.
+Sign in to the App Store first, otherwise the `mas` apps in the Brewfile can't be installed.
+
+What the script doesn't do:
+
+1. Install the **MesloLGS NF** font, which Ghostty uses (Starship needs its icons).
+2. Install the Yazi plugins: `ya pkg install`.
+3. Log in to GitHub: `gh auth login`.
+4. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
 
 ## 👥 Second macOS user on the same Mac (e.g. work profile)
 
@@ -51,17 +62,25 @@ To pull later changes: `chezmoi update`.
 ```bash
 chezmoi edit ~/.zshrc        # edit a tracked file (source copy)
 chezmoi add ~/.config/foo    # start tracking a new config
+chezmoi status               # list files that differ from the repo
+chezmoi re-add ~/.Brewfile   # copy a file edited in $HOME back to the repo (not for templates)
 chezmoi diff                 # see what apply would change
 chezmoi apply                # write changes to $HOME
 chezmoi cd                   # jump to the repo, then commit & push
 
+brewup                                             # alias: install missing, upgrade everything, clean up
 brew bundle --file=~/.Brewfile                     # install anything missing
 brew bundle cleanup --file=~/.Brewfile             # list what's installed but not in the Brewfile
-brew bundle dump --file=~/.Brewfile --force   # regenerate from what's installed
+brew bundle dump --file=~/.Brewfile --force        # regenerate from what's installed
 ```
+
+After a `dump`, check that WebStorm's `appdir` is still `~/Applications` (Homebrew may write another
+user's folder there), then run `chezmoi re-add ~/.Brewfile` and commit.
+
+Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads it, chezmoi doesn't track it.
 
 ## 📁 What's tracked
 
 `.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `yt-dlp`, `linearmouse`.
 
-Yazi plugins (git status, smart-enter, full-border, chmod) aren't stored in the repo: install them with `ya pkg install`.
+Yazi plugins (git status, smart-enter, full-border, chmod) aren't stored in the repo, only listed in `package.toml`.
