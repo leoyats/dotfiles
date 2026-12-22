@@ -45,10 +45,18 @@ What the script doesn't do:
 2. Install the Yazi plugins: `ya pkg install`.
 3. Log in to GitHub: `gh auth login`.
 4. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
+5. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
+   the second `brew bundle` then adds the global npm packages:
+
+   ```bash
+   mkdir -p ~/.nvm && export NVM_DIR=~/.nvm
+   source "$(brew --prefix nvm)/nvm.sh" && nvm install --lts
+   brew bundle --file=~/.Brewfile
+   ```
 
 ## 👥 Second macOS user on the same Mac (e.g. work profile)
 
-Log in as that user and run the same one-liner. Homebrew and the apps are shared by the whole Mac,
+Log in as that user and run the same one-liner. Homebrew and the apps in `/Applications` are shared by the whole Mac,
 so the script only sets up the dotfiles:
 
 - asks once for the **git name and email** for this user (stored in `~/.config/chezmoi/chezmoi.toml`);
@@ -56,6 +64,7 @@ so the script only sets up the dotfiles:
 - `.zshrc` puts Homebrew on `PATH` by itself and trusts its completions even though another user owns them.
 
 Not synced on purpose: `gh auth login` and SSH keys, set them up per user.
+Yazi plugins, Node.js versions and WebStorm (it lives in `~/Applications`) are per user too.
 To pull later changes: `chezmoi update`.
 
 ## 🔁 Everyday use
@@ -79,6 +88,32 @@ After a `dump`, check that WebStorm's `appdir` is still `~/Applications` (Homebr
 user's folder there), then run `chezmoi re-add ~/.Brewfile` and commit.
 
 Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads it, chezmoi doesn't track it.
+
+## ⌨️ Terminal cheat sheet
+
+| Command | What it does |
+| :--- | :--- |
+| `lg` | lazygit: changed files on the left, the selected file's diff on the right |
+| `gd` / `gds` | Unstaged / staged diff in delta; `n` / `N` jump between files, `q` quits |
+| `y` | Yazi; on exit the shell stays in the folder you left it in |
+| `z <name>` / `zi` | Jump to a folder you've visited / pick it from a list |
+| `Ctrl-R` / `Ctrl-T` / `Alt-C` | fzf: search history / insert a file path / cd into a folder |
+| `Esc Esc` | Add or remove `sudo` at the start of the line |
+
+Main keys in `lg`:
+
+| Key | Action |
+| :--- | :--- |
+| `Space` | Stage or unstage the selected file |
+| `Enter` | Open the file to stage single changes (`a` switches to lines, `Esc` goes back) |
+| `c` / `A` | Commit / amend the last commit |
+| `P` / `p` | Push / pull |
+| `1`–`5` | Switch panels: status, files, branches, commits, stash |
+| `d` | Discard changes (`z` won't bring uncommitted ones back) |
+| `?` / `q` | All keys for the current panel / quit |
+
+Diffs use two columns when there are at least 130 characters of width; to change that, edit `side-by-side`
+with `chezmoi edit ~/.gitconfig`.
 
 ## 📁 What's tracked
 
