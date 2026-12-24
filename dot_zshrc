@@ -16,6 +16,8 @@ fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 # ── Node via nvm, without the ~0.5 s startup cost ─────────────────────
 # node/npm/npx and global CLIs (ng, openspec, …) from the default version are
 # on PATH immediately; nvm itself loads only the first time you run `nvm`.
+# Node versions live in ~/.nvm; nvm.sh comes from Homebrew (or from ~/.nvm if it was
+# installed there with nvm's own script).
 export NVM_DIR="$HOME/.nvm"
 if [[ -d "$NVM_DIR/versions/node" ]]; then
   _nvm_def=""; [[ -r "$NVM_DIR/alias/default" ]] && _nvm_def="$(<"$NVM_DIR/alias/default")"
@@ -24,8 +26,19 @@ if [[ -d "$NVM_DIR/versions/node" ]]; then
   (( ${#_nvm_bin} )) || _nvm_bin=("$NVM_DIR"/versions/node/*/bin(NnOn[1]))   # fallback: newest
   (( ${#_nvm_bin} )) && path=("${_nvm_bin[1]}" $path)
   unset _nvm_bin _nvm_def
-  nvm() { unfunction nvm; source "$NVM_DIR/nvm.sh"; nvm "$@"; }
 fi
+nvm() {
+  local sh
+  for sh in "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" "$NVM_DIR/nvm.sh"; do
+    [[ -s $sh ]] || continue
+    [[ -d $NVM_DIR ]] || mkdir -p "$NVM_DIR"
+    unfunction nvm
+    source "$sh" --no-use
+    nvm "$@"
+    return
+  done
+  print -u2 "nvm not found: brew install nvm"; return 1
+}
 
 # ── Options ───────────────────────────────────────────────────────────
 setopt AUTO_CD                # type a folder name to cd into it

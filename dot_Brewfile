@@ -81,16 +81,14 @@ cask "claude-code@latest"
 cask "draw-things"
 # Tool to flash OS images to SD cards & USB drives
 cask "etcher"
-# Folder comparison and synchronization software
-cask "freefilesync"
+# MesloLGS NF: the font in the Ghostty config
+cask "font-meslo-for-powerlevel10k"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Web browser
 cask "google-chrome"
 # Client for the Google Drive storage service
 cask "google-drive"
-# Chromium-based web browser
-cask "helium-browser"
 # Free and open-source media player
 cask "iina"
 # Media system

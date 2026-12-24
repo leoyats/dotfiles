@@ -41,16 +41,14 @@ Sign in to the App Store first, otherwise the `mas` apps in the Brewfile can't b
 
 What the script doesn't do:
 
-1. Install the **MesloLGS NF** font, which the Ghostty config uses (without it Ghostty falls back to its built-in font).
-2. Install the Yazi plugins: `ya pkg install`.
-3. Log in to GitHub: `gh auth login`.
-4. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
-5. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
+1. Install the Yazi plugins: `ya pkg install`.
+2. Log in to GitHub: `gh auth login`.
+3. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
+4. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
    the second `brew bundle` then adds the global npm packages:
 
    ```bash
-   mkdir -p ~/.nvm && export NVM_DIR=~/.nvm
-   source "$(brew --prefix nvm)/nvm.sh" && nvm install --lts
+   nvm install --lts      # in a new terminal window
    brew bundle --file=~/.Brewfile
    ```
 
@@ -65,6 +63,8 @@ so the script only sets up the dotfiles:
 
 Not synced on purpose: `gh auth login` and SSH keys, set them up per user.
 Yazi plugins, Node.js versions and WebStorm (it lives in `~/Applications`) are per user too.
+So is the MesloLGS NF font; to share it, run once from the Homebrew owner's account:
+`sudo cp ~/Library/Fonts/MesloLGS* /Library/Fonts/`.
 To pull later changes: `chezmoi update`.
 
 ## 🔁 Everyday use
@@ -97,7 +97,7 @@ Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads
 | `gd` / `gds` | Unstaged / staged diff in delta; `n` / `N` jump between files, `q` quits |
 | `y` | Yazi; on exit the shell stays in the folder you left it in |
 | `z <name>` / `zi` | Jump to a folder you've visited / pick it from a list |
-| `Ctrl-R` / `Ctrl-T` / `Alt-C` | fzf: search history / insert a file path / cd into a folder |
+| `Ctrl-R` / `Ctrl-T` | fzf: search history / insert a file path |
 | `Esc Esc` | Add or remove `sudo` at the start of the line |
 
 Main keys in Yazi (`y`):
