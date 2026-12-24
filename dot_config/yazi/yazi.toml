@@ -1,8 +1,9 @@
 # ~/.config/yazi/yazi.toml — syntax for current Yazi ([mgr], url = …, %s)
 # Image, video, PDF and archive previews are built in (they use the ffmpeg,
 # poppler and sevenzip installed by the Brewfile).
-# Plugins (git, smart-enter, full-border, chmod) are listed in package.toml:
+# Plugins (git, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) are listed in package.toml:
 # install them on a new machine with `ya pkg install`, update with `ya pkg upgrade`.
+# image-view is our own plugin: it lives in plugins/image-view.yazi and needs imagemagick.
 
 [mgr]
 # [parent, current, preview] — preview gets 5/8 of the width
@@ -16,10 +17,10 @@ show_symlink   = true
 linemode       = "size"
 
 [preview]
-# Enough for a Retina preview pane without bloating the cache.
+# Images are never drawn larger than this, so it has to cover a full-screen Retina pane.
 # After changing these, clear the cache: yazi --clear-cache
-max_width     = 2000
-max_height    = 1400
+max_width     = 3000
+max_height    = 2000
 image_filter  = "lanczos3"
 image_quality = 85
 tab_size      = 2
@@ -45,6 +46,14 @@ prepend_rules = [
 ]
 
 [plugin]
+# image-view: fill the pane by width or height, zoom, pan (keys: keymap.toml)
+prepend_previewers = [
+  { mime = "image/{avif,hei?,jxl}", run = "image-view magick" },
+  { mime = "image/svg+xml",         run = "image-view svg" },
+  { mime = "image/*",               run = "image-view" },
+  # Markdown rendered by glow in the terminal's light/dark theme (bat if glow is missing)
+  { url = "*.md", run = 'piper -- if command -v glow >/dev/null; then CLICOLOR_FORCE=1 glow -w=$w -s=$t "$1"; else bat -p --color=always "$1"; fi' },
+]
 # git.yazi: show each file's git status in the list
 prepend_fetchers = [
   { url = "*",  run = "git", group = "git" },

@@ -21,3 +21,96 @@ desc = "Enter the folder, or open the file"
 on   = [ "c", "m" ]
 run  = "plugin chmod"
 desc = "Chmod on selected files"
+
+# image-view: how images fill the preview pane (the chosen mode stays while you browse)
+[[mgr.prepend_keymap]]
+on   = [ "i", "f" ]
+run  = "plugin image-view fit"
+desc = "Image: fit the whole image"
+
+[[mgr.prepend_keymap]]
+on   = [ "i", "w" ]
+run  = "plugin image-view width"
+desc = "Image: fill the width"
+
+[[mgr.prepend_keymap]]
+on   = [ "i", "h" ]
+run  = "plugin image-view height"
+desc = "Image: fill the height"
+
+[[mgr.prepend_keymap]]
+on   = [ "i", "o" ]
+run  = "plugin image-view original"
+desc = "Image: original size (1:1)"
+
+[[mgr.prepend_keymap]]
+on   = "="
+run  = "plugin image-view zoom 1"
+desc = "Image: zoom in"
+
+[[mgr.prepend_keymap]]
+on   = "+"
+run  = "plugin image-view zoom 1"
+desc = "Image: zoom in"
+
+# On anything but an image `-` still does Yazi's default: symlink the yanked files
+[[mgr.prepend_keymap]]
+on   = "-"
+run  = "plugin image-view zoom-out-or-link"
+desc = "Image: zoom out / other files: symlink yanked (absolute path)"
+
+[[mgr.prepend_keymap]]
+on   = "0"
+run  = "plugin image-view reset"
+desc = "Image: reset zoom and position"
+
+# Pan a zoomed image; J / K and the mouse wheel also move it down / up
+[[mgr.prepend_keymap]]
+on   = "<S-Left>"
+run  = "plugin image-view -- pan -1 0"
+desc = "Image: move left"
+
+[[mgr.prepend_keymap]]
+on   = "<S-Right>"
+run  = "plugin image-view -- pan 1 0"
+desc = "Image: move right"
+
+[[mgr.prepend_keymap]]
+on   = "<S-Up>"
+run  = "plugin image-view -- pan 0 -1"
+desc = "Image: move up"
+
+[[mgr.prepend_keymap]]
+on   = "<S-Down>"
+run  = "plugin image-view -- pan 0 1"
+desc = "Image: move down"
+
+# toggle-pane: T → preview on the whole window (great with image zoom), T again → back
+[[mgr.prepend_keymap]]
+on   = "T"
+run  = "plugin toggle-pane max-preview"
+desc = "Maximize or restore the preview"
+
+# smart-paste: into the hovered folder, or here when a file is hovered
+[[mgr.prepend_keymap]]
+on   = "p"
+run  = "plugin smart-paste"
+desc = "Paste into the hovered folder, or here"
+
+# Compress with 7-Zip: type a name before .zip (or change it to .7z) and press Enter.
+# (compress.yazi does the same with a progress bar, but 26.9.1 is too old for it)
+[[mgr.prepend_keymap]]
+on   = "C"
+run  = 'shell "7zz a .zip %s" --interactive --cursor=6'
+desc = "Compress selected files"
+
+# Jumps (built in: g h home, g c ~/.config, g d Downloads)
+[[mgr.prepend_keymap]]
+on   = [ "g", "p" ]
+run  = 'cd "~/My Files Local/Projects"'
+desc = "Go to Projects"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "." ]
+run  = "cd ~/.local/share/chezmoi"
+desc = "Go to dotfiles (chezmoi)"

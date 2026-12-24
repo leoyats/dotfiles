@@ -100,6 +100,24 @@ Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads
 | `Ctrl-R` / `Ctrl-T` / `Alt-C` | fzf: search history / insert a file path / cd into a folder |
 | `Esc Esc` | Add or remove `sudo` at the start of the line |
 
+Main keys in Yazi (`y`):
+
+| Key | Action |
+| :--- | :--- |
+| `Enter` | Enter the folder, or open every selected file |
+| `T` | Preview on the whole window / back |
+| `p` | Paste into the hovered folder (or here, if a file is hovered) |
+| `C` | Compress the selected files: type a name before `.zip` |
+| `g` then `p` / `.` | Go to Projects / dotfiles |
+
+Images in Yazi:
+
+| Key | Action |
+| :--- | :--- |
+| `i` then `f` / `w` / `h` / `o` | Fit the whole image / fill the width / fill the height / original size |
+| `=` or `+` / `-` / `0` | Zoom in / zoom out / reset (`-` on other files still makes a symlink) |
+| `Shift` + arrows, `J` / `K` | Move around an enlarged image |
+
 Main keys in `lg`:
 
 | Key | Action |
@@ -124,4 +142,5 @@ with `chezmoi edit ~/.gitconfig`.
 
 `.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse`.
 
-Yazi plugins (git status, smart-enter, full-border, chmod) aren't stored in the repo, only listed in `package.toml`.
+Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.
+The exception is `image-view`, our own plugin: it lives in `dot_config/yazi/plugins/image-view.yazi`.

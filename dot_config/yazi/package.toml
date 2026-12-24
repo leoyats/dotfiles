@@ -18,5 +18,20 @@ use = "yazi-rs/plugins:chmod"
 rev = "8fcb469"
 hash = "87472b05a8c420100f6a2b9cde1e7746"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:toggle-pane"
+rev = "67cefda"
+hash = "5b2fbef7d1513ce38ff72623a071a5e"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:piper"
+rev = "67cefda"
+hash = "d1e0499cae5f3aeb628c267616d4b682"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:smart-paste"
+rev = "67cefda"
+hash = "5be02722d97561b6f7aec22429aa00be"
+
 [flavor]
 deps = []
