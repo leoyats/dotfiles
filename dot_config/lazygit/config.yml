@@ -1,13 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 # ~/.config/lazygit/config.yml (found via LG_CONFIG_FILE in ~/.zshrc) — start with `lg`
 gui:
   nerdFontsVersion: "3"
   sidePanelWidth: 0.25   # more room for the diff
+  shrinkSidePanelsToContent: true
+  showNumstatInFilesView: true                  # +/- lines per file
+  showDivergenceFromBaseBranch: arrowAndNumber  # how far a branch is behind main
+  switchTabsWithPanelJumpKeys: true             # press 2 again → next tab of panel 2
+  filterMode: fuzzy
+  showRandomTip: false
+  # Tokyo Night / Tokyo Night Day: lazygit picks one by the terminal background
+  darkTheme:
+    activeBorderColor: ["#ff9e64", bold]
+    inactiveBorderColor: ["#27a1b9"]
+    searchingActiveBorderColor: ["#ff9e64", bold]
+    optionsTextColor: ["#7aa2f7"]
+    selectedLineBgColor: ["#283457"]
+    cherryPickedCommitFgColor: ["#1a1b26"]
+    cherryPickedCommitBgColor: ["#bb9af7"]
+    markedBaseCommitFgColor: ["#1a1b26"]
+    markedBaseCommitBgColor: ["#e0af68"]
+    unstagedChangesColor: ["#db4b4b"]
+  lightTheme:
+    activeBorderColor: ["#b15c00", bold]
+    inactiveBorderColor: ["#4094a3"]
+    searchingActiveBorderColor: ["#b15c00", bold]
+    optionsTextColor: ["#2e7de9"]
+    selectedLineBgColor: ["#b7c1e3"]
+    cherryPickedCommitFgColor: ["#e1e2e7"]
+    cherryPickedCommitBgColor: ["#9854f1"]
+    markedBaseCommitFgColor: ["#e1e2e7"]
+    markedBaseCommitBgColor: ["#8c6c3e"]
+    unstagedChangesColor: ["#c64343"]
 
 git:
-  pagers:
+  diffRenderers:   # `|` switches between them
     # Colors and columns come from [delta] in ~/.gitconfig.
     # Click a line number in the diff to open that line in the editor.
-    - pager: delta --paging=never --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    - command: delta --{{colorScheme}} --paging=never --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    # Compares syntax, not lines
+    - type: extDiff
+      command: difft --color=always --background={{colorScheme}} --context={{diffContext}}
+  # Branch feature/ABC-123-title → commit message starts with "ABC-123: "
+  commitPrefix:
+    - pattern: '^(?:\w+/)?([A-Z]+-\d+).*'
+      replace: '$1: '
 
 os:
   editPreset: zed
+
+customCommands:
+  - key: <ctrl+n>
+    context: files
+    description: Conventional commit
+    command: >-
+      git commit -m {{printf "%s%s: %s" .Form.Type (and .Form.Scope (printf "(%s)" .Form.Scope)) .Form.Message | quote}}
+    loadingText: Committing
+    prompts:
+      - type: menu
+        title: Type
+        key: Type
+        options:
+          - { value: feat, key: f }
+          - { value: fix, key: x }
+          - { value: refactor, key: r }
+          - { value: docs, key: d }
+          - { value: test, key: t }
+          - { value: chore, key: c }
+      - { type: input, title: Scope (optional), key: Scope }
+      - { type: input, title: Message, key: Message }
+
+  - key: X
+    context: localBranches
+    description: Delete branches whose remote is gone
+    command: >-
+      git fetch --prune && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | xargs -n1 git branch -D
+    output: popup
+    prompts:
+      - { type: confirm, title: Prune, body: "Delete all local branches whose remote is gone?" }
+
+  - key: <ctrl+v>
+    context: localBranches
+    description: Checkout a GitHub PR
+    command: gh pr checkout {{.Form.PR}}
+    loadingText: Checking out PR
+    prompts:
+      - type: menuFromCommand
+        title: Pull requests
+        key: PR
+        command: >-
+          gh pr list --json number,title --jq '.[] | "\(.number) \(.title)"'
+        filter: '^(?P<n>\d+) (?P<t>.*)$'
+        valueFormat: '{{ .n }}'
+        labelFormat: '{{ .n | green }} {{ .t }}'

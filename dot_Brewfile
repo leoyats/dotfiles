@@ -9,6 +9,8 @@ brew "btop"
 brew "cbonsai"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
+# Diff that understands syntax
+brew "difftastic"
 # Viewer for the DjVu image format
 brew "djview4"
 # Like neofetch, but much faster because written mostly in C

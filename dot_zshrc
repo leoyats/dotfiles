@@ -140,14 +140,16 @@ if (( $+commands[fzf] )); then
   source <(fzf --zsh)
 fi
 
-# lg — lazygit. Inside it delta can't detect the terminal background, so tell it when macOS is light.
+# lg — lazygit; switch repos inside and the shell follows on exit (Q = stay where you were).
+# Light/dark: lazygit detects the terminal background and passes it to delta (see config.yml).
 export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"   # default on macOS is ~/Library/Application Support
 lg() {
-  if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == Dark ]]; then
-    lazygit "$@"
-  else
-    DELTA_FEATURES="+light-bg" lazygit "$@"
+  local tmp="$(mktemp -t lazygit-cwd.XXXXXX)" dir
+  LAZYGIT_NEW_DIR_FILE="$tmp" lazygit "$@"
+  if dir="$(<"$tmp")" && [[ -n "$dir" && "$PWD/" != "$dir"/* ]]; then
+    builtin cd -- "$dir"
   fi
+  rm -f -- "$tmp"
 }
 
 # y — open Yazi and cd into the folder you left it in

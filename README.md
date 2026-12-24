@@ -110,6 +110,11 @@ Main keys in `lg`:
 | `P` / `p` | Push / pull |
 | `1`–`5` | Switch panels: status, files, branches, commits, stash |
 | `d` | Discard changes (`z` won't bring uncommitted ones back) |
+| `Ctrl-N` (files) | Conventional commit from a menu: type → scope → message |
+| `Ctrl-F`, then `A` | Find the commit your change belongs to and amend it |
+| `Ctrl-V` / `X` (branches) | Check out a GitHub PR / delete local branches whose remote is gone |
+| `z` / `Z` | Undo / redo (commits and branches) |
+| `\|` | Switch the diff between delta and difftastic |
 | `?` / `q` | All keys for the current panel / quit |
 
 Diffs use two columns when there are at least 130 characters of width; to change that, edit `side-by-side`
