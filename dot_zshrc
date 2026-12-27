@@ -135,6 +135,27 @@ export VISUAL="$EDITOR"
 # ── Tools ─────────────────────────────────────────────────────────────
 (( $+commands[bat] ))    && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"   # z <dir>, zi = interactive
+# z <Tab> — folders here (like cd), then matches from zoxide's database.
+if (( $+functions[__zoxide_z_complete] && $+functions[compdef] )); then
+  _z_tab() {
+    if (( CURRENT != 2 )); then __zoxide_z_complete; return; fi
+    local ret=1 q=${(Q)PREFIX}
+    _cd -/ && ret=0
+    if [[ -n $q && $q != [-+~/.]* && $q != */* ]]; then
+      local -a hits near
+      hits=(${(f)"$(command zoxide query --list --exclude "$PWD" -- "$q" 2>/dev/null | head -8)"})
+      near=($PWD/*(N))
+      hits=(${hits:|near})
+      if (( $#hits )); then
+        hits=("${(@D)hits}")
+        compadd -Q -U -V zoxide -S '' -- "${hits[@]}" && ret=0
+        compstate[insert]=menu
+      fi
+    fi
+    return ret
+  }
+  compdef _z_tab z
+fi
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 
 # fzf — Ctrl-R history, Ctrl-T files, Alt-C cd. Terminal colors (--color=16) so it
@@ -180,6 +201,9 @@ y() {
 
 # ── Prompt & plugins (keep last, in this order) ───────────────────────
 (( $+commands[starship] )) && eval "$(starship init zsh)"
+# Grey suggestions: history first, then what Tab would offer. Skip `z foo <more>`: it would open fzf.
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_COMPLETION_IGNORE='z * *'
 [[ -r $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] &&
   source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 [[ -r $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
