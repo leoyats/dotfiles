@@ -95,8 +95,6 @@ cask "iina"
 cask "jellyfin"
 # Jellyfin desktop client
 cask "jellyfin-media-player"
-# Menu bar manager
-cask "jordanbaird-ice"
 # File archiver
 cask "keka"
 # Customise mouse behavior
@@ -109,8 +107,6 @@ cask "lulu"
 cask "macshot"
 # Meet, chat, call, and collaborate in just one place
 cask "microsoft-teams"
-# Smooths scrolling and set mouse scroll directions independently
-cask "mos"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Replacement for Docker Desktop
