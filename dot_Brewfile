@@ -155,3 +155,4 @@ mas "RunCat", id: 1429033973
 npm "@angular/cli"
 npm "@fission-ai/openspec"
 npm "corepack"
+npm "pnpm"
