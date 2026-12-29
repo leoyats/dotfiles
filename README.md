@@ -1,16 +1,62 @@
-# 💻 leoyats' Dotfiles 🚀
+<div align="center">
 
-![macOS](https://img.shields.io/badge/OS-macOS-000000?style=for-the-badge&logo=apple)
-![Shell](https://img.shields.io/badge/Shell-Zsh-blue?style=for-the-badge&logo=zsh)
-![Terminal](https://img.shields.io/badge/Terminal-Ghostty-black?style=for-the-badge)
-![Package Manager](https://img.shields.io/badge/Managed%20by-Homebrew-ffde00?style=for-the-badge&logo=homebrew)
+# leoyats/dotfiles
 
-My personal development environment for **macOS** (Apple Silicon).
-One command takes a fresh Mac to a working setup: CLI tools, GUI apps and configs, installed with Homebrew and kept in sync with chezmoi.
+One command from a fresh Mac to a working setup
 
----
+![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-7aa2f7?style=flat-square&logo=apple&logoColor=white)
+![Zsh](https://img.shields.io/badge/Zsh-no%20framework-9ece6a?style=flat-square&logo=zsh&logoColor=white)
+![Ghostty](https://img.shields.io/badge/Ghostty-Tokyo%20Night-bb9af7?style=flat-square)
+![chezmoi](https://img.shields.io/badge/chezmoi-%2B%20Homebrew-e0af68?style=flat-square)
 
-## 🛠 Tech Stack
+[Quick start](#quick-start) · [Stack](#stack) · [Second user](#second-macos-user) · [Everyday use](#everyday-use) · [Cheat sheet](#cheat-sheet) · [What's tracked](#whats-tracked)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lazygit-dark.png">
+  <img src="assets/lazygit-light.png" alt="lazygit with a delta diff, Tokyo Night colors" width="820">
+</picture>
+
+</div>
+
+CLI tools, GUI apps and configs for **macOS** (Apple Silicon), installed with Homebrew and kept in sync with chezmoi.
+Terminal colors follow the macOS light/dark mode.
+
+## Quick start
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/leoyats/dotfiles/main/install.sh)"
+```
+
+The script is safe to re-run: it skips whatever is already installed.
+
+> [!NOTE]
+> Sign in to the App Store first, otherwise the `mas` apps in the Brewfile can't be installed.
+
+What the script doesn't do:
+
+1. Install the Yazi plugins: `ya pkg install`.
+2. Log in to GitHub: `gh auth login`.
+3. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
+4. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
+   the second `brew bundle` then adds the global npm packages:
+
+   ```bash
+   nvm install --lts      # in a new terminal window
+   brew bundle --file=~/.Brewfile
+   ```
+
+## Stack
+
+| Area | Tools |
+| :--- | :--- |
+| **Setup** | [chezmoi](https://www.chezmoi.io/) · [Homebrew](https://brew.sh) · [`install.sh`](install.sh) |
+| **Terminal** | [Ghostty](https://ghostty.org/) · Zsh · [Starship](https://starship.rs/) |
+| **Git** | [lazygit](https://github.com/jesseduffield/lazygit) · [delta](https://github.com/dandavison/delta) · [difftastic](https://github.com/Wilfred/difftastic) · [gh](https://cli.github.com/) |
+| **Files & search** | [Yazi](https://yazi-rs.github.io/) · [fzf](https://github.com/junegunn/fzf) · [zoxide](https://github.com/ajeetdsouza/zoxide) · [fd](https://github.com/sharkdp/fd) · [ripgrep](https://github.com/BurntSushi/ripgrep) · [bat](https://github.com/sharkdp/bat) |
+| **Editors** | [Zed](https://zed.dev/) · [WebStorm](https://www.jetbrains.com/webstorm/) |
+
+<details>
+<summary>What each tool does here</summary>
 
 | Category | Tool | Description |
 | :--- | :--- | :--- |
@@ -28,32 +74,11 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and config
 | **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image, video, PDF, Markdown and SVG previews |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
 
----
+</details>
 
-## 🚀 Quick start (fresh Mac)
+## Second macOS user
 
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/leoyats/dotfiles/main/install.sh)"
-```
-
-The script is safe to re-run: it skips whatever is already installed.
-Sign in to the App Store first, otherwise the `mas` apps in the Brewfile can't be installed.
-
-What the script doesn't do:
-
-1. Install the Yazi plugins: `ya pkg install`.
-2. Log in to GitHub: `gh auth login`.
-3. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
-4. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
-   the second `brew bundle` then adds the global npm packages:
-
-   ```bash
-   nvm install --lts      # in a new terminal window
-   brew bundle --file=~/.Brewfile
-   ```
-
-## 👥 Second macOS user on the same Mac (e.g. work profile)
-
+For example, a work profile on the same Mac.
 Log in as that user and run the same one-liner. Homebrew and the apps in `/Applications` are shared by the whole Mac,
 so the script only sets up the dotfiles:
 
@@ -67,7 +92,7 @@ So is the MesloLGS NF font; to share it, run once from the Homebrew owner's acco
 `sudo cp ~/Library/Fonts/MesloLGS* /Library/Fonts/`.
 To pull later changes: `chezmoi update`.
 
-## 🔁 Everyday use
+## Everyday use
 
 ```bash
 chezmoi edit ~/.zshrc        # edit a tracked file (source copy)
@@ -84,62 +109,74 @@ brew bundle cleanup --file=~/.Brewfile             # list what's installed but n
 brew bundle dump --file=~/.Brewfile --force        # regenerate from what's installed
 ```
 
-After a `dump`, check that WebStorm's `appdir` is still `~/Applications` (Homebrew may write another
-user's folder there), then run `chezmoi re-add ~/.Brewfile` and commit.
+> [!IMPORTANT]
+> After a `dump`, check that WebStorm's `appdir` is still `~/Applications` (Homebrew may write another
+> user's folder there), then run `chezmoi re-add ~/.Brewfile` and commit.
 
 Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads it, chezmoi doesn't track it.
 
-## ⌨️ Terminal cheat sheet
+## Cheat sheet
 
 | Command | What it does |
 | :--- | :--- |
 | `lg` | lazygit: changed files on the left, the selected file's diff on the right |
-| `gd` / `gds` | Unstaged / staged diff in delta; `n` / `N` jump between files, `q` quits |
+| `gd` / `gds` | Unstaged / staged diff in delta; <kbd>n</kbd> / <kbd>N</kbd> jump between files, <kbd>q</kbd> quits |
 | `y` | Yazi; on exit the shell stays in the folder you left it in |
 | `z <name>` / `zi` | Jump to a folder you've visited / pick it from a list |
-| `z <text>` + `Tab` | Pick from matching folders here and ones you've visited |
-| `Ctrl-R` / `Ctrl-T` | fzf: search history / insert a file path |
-| `Esc Esc` | Add or remove `sudo` at the start of the line |
+| `z <text>` + <kbd>Tab</kbd> | Pick from matching folders here and ones you've visited |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> / <kbd>Ctrl</kbd>+<kbd>T</kbd> | fzf: search history / insert a file path |
+| <kbd>Esc</kbd> <kbd>Esc</kbd> | Add or remove `sudo` at the start of the line |
 
-Main keys in Yazi (`y`):
+<details>
+<summary><b>Yazi keys</b></summary>
 
-| Key | Action |
-| :--- | :--- |
-| `Enter` | Enter the folder, or open every selected file |
-| `T` | Preview on the whole window / back |
-| `p` | Paste into the hovered folder (or here, if a file is hovered) |
-| `C` | Compress the selected files: type a name before `.zip` |
-| `g` then `p` / `.` | Go to Projects / dotfiles |
-
-Images in Yazi:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/yazi-dark.png">
+  <img src="assets/yazi-light.png" alt="Yazi previewing install.sh" width="820">
+</picture>
 
 | Key | Action |
 | :--- | :--- |
-| `i` then `f` / `w` / `h` / `o` | Fit the whole image / fill the width / fill the height / original size |
-| `=` or `+` / `-` / `0` | Zoom in / zoom out / reset (`-` on other files still makes a symlink) |
-| `Shift` + arrows, `J` / `K` | Move around an enlarged image |
+| <kbd>Enter</kbd> | Enter the folder, or open every selected file |
+| <kbd>T</kbd> | Preview on the whole window / back |
+| <kbd>p</kbd> | Paste into the hovered folder (or here, if a file is hovered) |
+| <kbd>C</kbd> | Compress the selected files: type a name before `.zip` |
+| <kbd>g</kbd> then <kbd>p</kbd> / <kbd>.</kbd> | Go to Projects / dotfiles |
 
-Main keys in `lg`:
+Images:
 
 | Key | Action |
 | :--- | :--- |
-| `Space` | Stage or unstage the selected file |
-| `Enter` | Open the file to stage single changes (`a` switches to lines, `Esc` goes back) |
-| `c` / `A` | Commit / amend the last commit |
-| `P` / `p` | Push / pull |
-| `1`–`5` | Switch panels: status, files, branches, commits, stash |
-| `d` | Discard changes (`z` won't bring uncommitted ones back) |
-| `Ctrl-N` (files) | Conventional commit from a menu: type → scope → message |
-| `Ctrl-F`, then `A` | Find the commit your change belongs to and amend it |
-| `Ctrl-V` / `X` (branches) | Check out a GitHub PR / delete local branches whose remote is gone |
-| `z` / `Z` | Undo / redo (commits and branches) |
-| `\|` | Switch the diff between delta and difftastic |
-| `?` / `q` | All keys for the current panel / quit |
+| <kbd>i</kbd> then <kbd>f</kbd> / <kbd>w</kbd> / <kbd>h</kbd> / <kbd>o</kbd> | Fit the whole image / fill the width / fill the height / original size |
+| <kbd>=</kbd> or <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd> | Zoom in / zoom out / reset (<kbd>-</kbd> on other files still makes a symlink) |
+| <kbd>Shift</kbd> + arrows, <kbd>J</kbd> / <kbd>K</kbd> | Move around an enlarged image |
+
+</details>
+
+<details>
+<summary><b>lazygit keys</b></summary>
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>Space</kbd> | Stage or unstage the selected file |
+| <kbd>Enter</kbd> | Open the file to stage single changes (<kbd>a</kbd> switches to lines, <kbd>Esc</kbd> goes back) |
+| <kbd>c</kbd> / <kbd>A</kbd> | Commit / amend the last commit |
+| <kbd>P</kbd> / <kbd>p</kbd> | Push / pull |
+| <kbd>1</kbd>–<kbd>5</kbd> | Switch panels: status, files, branches, commits, stash |
+| <kbd>d</kbd> | Discard changes (<kbd>z</kbd> won't bring uncommitted ones back) |
+| <kbd>Ctrl</kbd>+<kbd>N</kbd> (files) | Conventional commit from a menu: type → scope → message |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, then <kbd>A</kbd> | Find the commit your change belongs to and amend it |
+| <kbd>Ctrl</kbd>+<kbd>V</kbd> / <kbd>X</kbd> (branches) | Check out a GitHub PR / delete local branches whose remote is gone |
+| <kbd>z</kbd> / <kbd>Z</kbd> | Undo / redo (commits and branches) |
+| <kbd>&#124;</kbd> | Switch the diff between delta and difftastic |
+| <kbd>?</kbd> / <kbd>q</kbd> | All keys for the current panel / quit |
 
 Diffs use two columns when there are at least 130 characters of width; to change that, edit `side-by-side`
 with `chezmoi edit ~/.gitconfig`.
 
-## 📁 What's tracked
+</details>
+
+## What's tracked
 
 `.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse`.
 
