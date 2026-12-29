@@ -23,9 +23,9 @@ One command takes a fresh Mac to a working setup: CLI tools, GUI apps and config
 | **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, lazy-loaded nvm, Oh My Zsh–style git aliases |
 | **Prompt** | [Starship](https://starship.rs/) | Two-line Tokyo Night prompt, config in `~/.config/starship.toml` |
 | **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs (two columns on wide windows), GitHub login, SSH commit signing |
-| **Git UI** | [lazygit](https://github.com/jesseduffield/lazygit) | `lg`: browse changes file by file, stage, commit, push; diffs rendered by delta |
+| **Git UI** | [lazygit](https://github.com/jesseduffield/lazygit) | `lg`: browse changes file by file, stage, commit, push; diffs rendered by delta or difftastic |
 | **CLI** | [bat](https://github.com/sharkdp/bat), [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep), [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Everyday file viewing, search and downloads |
-| **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image/video/PDF previews |
+| **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image, video, PDF, Markdown and SVG previews |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
 
 ---
@@ -97,6 +97,7 @@ Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads
 | `gd` / `gds` | Unstaged / staged diff in delta; `n` / `N` jump between files, `q` quits |
 | `y` | Yazi; on exit the shell stays in the folder you left it in |
 | `z <name>` / `zi` | Jump to a folder you've visited / pick it from a list |
+| `z <text>` + `Tab` | Pick from matching folders here and ones you've visited |
 | `Ctrl-R` / `Ctrl-T` | fzf: search history / insert a file path |
 | `Esc Esc` | Add or remove `sudo` at the start of the line |
 
