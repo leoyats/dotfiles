@@ -105,7 +105,7 @@ chezmoi cd                   # jump to the repo, then commit & push
 
 brewup                                             # alias: install missing, upgrade everything, clean up
 brew bundle --file=~/.Brewfile                     # install anything missing
-brew bundle cleanup --file=~/.Brewfile             # list what's installed but not in the Brewfile
+brew bundle cleanup --file=~/.Brewfile             # list extras, then asks to remove them (answer n to keep)
 brew bundle dump --file=~/.Brewfile --force        # regenerate from what's installed
 ```
 
