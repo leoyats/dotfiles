@@ -45,6 +45,8 @@ brew "linecast"
 brew "mas"
 # Manage multiple Node.js versions
 brew "nvm"
+# Converts documents: Word, Excel, PowerPoint, EPUB previews in Yazi
+brew "pandoc"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # SVG rendering tool and library (SVG previews in Yazi)

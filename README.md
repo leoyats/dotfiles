@@ -99,7 +99,7 @@ An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to swit
 | **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs (two columns on wide windows), GitHub login, SSH commit signing |
 | **Git UI** | [lazygit](https://github.com/jesseduffield/lazygit) | `lg`: browse changes file by file, stage, commit, push; diffs rendered by delta or difftastic |
 | **CLI** | [bat](https://github.com/sharkdp/bat), [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep), [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Everyday file viewing, search and downloads |
-| **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with image, video, PDF, Markdown and SVG previews |
+| **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with previews: images, video, PDF, Markdown, Office files, EPUB, Jupyter, CSV, SQLite, music info |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
 
 </details>
@@ -244,7 +244,7 @@ with `chezmoi edit ~/.gitconfig`.
 
 ## What's tracked
 
-`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse` (macOS).
+`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse` (macOS).
 
 Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.
 The exception is `image-view`, our own plugin: it lives in `dot_config/yazi/plugins/image-view.yazi`.

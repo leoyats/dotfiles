@@ -4,6 +4,7 @@
 # Plugins (git, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) are listed in package.toml:
 # install them on a new machine with `ya pkg install`, update with `ya pkg upgrade`.
 # image-view is our own plugin: it lives in plugins/image-view.yazi and needs imagemagick.
+# preview.sh draws documents, tables and music info as text (needs glow and pandoc).
 
 [mgr]
 # [parent, current, preview] — preview gets 5/8 of the width
@@ -53,8 +54,22 @@ prepend_previewers = [
   { mime = "image/{avif,hei?,jxl}", run = "image-view magick" },
   { mime = "image/svg+xml",         run = "image-view svg" },
   { mime = "image/*",               run = "image-view" },
-  # Markdown rendered by glow in the terminal's light/dark theme (bat if glow is missing)
-  { url = "*.md", run = 'piper -- if command -v glow >/dev/null; then CLICOLOR_FORCE=1 glow -w=$w -s=$t "$1"; else bat -p --color=always "$1"; fi' },
+  # Documents as text: preview.sh turns them into Markdown (pandoc) and draws it with glow
+  { url = "*.{md,markdown,mdx}", run = 'piper -- sh ~/.config/yazi/preview.sh md "$1"' },
+  { url = "*.docx", run = 'piper -- sh ~/.config/yazi/preview.sh docx "$1"' },
+  { url = "*.odt", run = 'piper -- sh ~/.config/yazi/preview.sh odt "$1"' },
+  { url = "*.rtf", run = 'piper -- sh ~/.config/yazi/preview.sh rtf "$1"' },
+  { url = "*.epub", run = 'piper -- sh ~/.config/yazi/preview.sh epub "$1"' },
+  { url = "*.fb2", run = 'piper -- sh ~/.config/yazi/preview.sh fb2 "$1"' },
+  { url = "*.ipynb", run = 'piper -- sh ~/.config/yazi/preview.sh ipynb "$1"' },
+  { url = "*.pptx", run = 'piper -- sh ~/.config/yazi/preview.sh pptx "$1"' },
+  { url = "*.xlsx", run = 'piper -- sh ~/.config/yazi/preview.sh xlsx "$1"' },
+  # Data and the rest
+  { url = "*.{csv,tsv}", run = 'piper -- sh ~/.config/yazi/preview.sh csv "$1"' },
+  { url = "*.{db,sqlite,sqlite3}", run = 'piper -- sh ~/.config/yazi/preview.sh sqlite "$1"' },
+  { url = "*.plist", run = 'piper -- sh ~/.config/yazi/preview.sh plist "$1"' },
+  { url = "*.{crt,cer}", run = 'piper -- sh ~/.config/yazi/preview.sh cert "$1"' },
+  { mime = "audio/*", run = 'piper -- sh ~/.config/yazi/preview.sh audio "$1"' },
 ]
 # git.yazi: show each file's git status in the list
 prepend_fetchers = [

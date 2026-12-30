@@ -30,9 +30,11 @@ brew "yazi"
 brew "ffmpeg"
 brew "ffmpegthumbnailer"
 brew "imagemagick"
+brew "pandoc"
 brew "poppler"
 brew "resvg"
 brew "sevenzip"
+brew "sqlite"
 
 # ── Other CLI ─────────────────────────────────────────────────────────
 brew "nvm"
