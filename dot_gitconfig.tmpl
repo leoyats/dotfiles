@@ -84,6 +84,10 @@
 	gpgsign = true
 {{- end }}
 
+# Whose signatures to trust in `git log --show-signature`
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers
+
 # Settings of this computer only (not tracked by chezmoi). Last, so it wins; a missing file is fine
 [include]
 	path = ~/.gitconfig.local

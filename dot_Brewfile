@@ -85,8 +85,8 @@ cask "claude"
 cask "claude-code@latest"
 # Tool to flash OS images to SD cards & USB drives
 cask "etcher"
-# MesloLGS NF: the font in the Ghostty config
-cask "font-meslo-for-powerlevel10k"
+# MesloLGS Nerd Font: the font in Ghostty and in the terminal of Zed
+cask "font-meslo-lg-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Web browser

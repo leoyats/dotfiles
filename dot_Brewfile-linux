@@ -49,7 +49,7 @@ brew "linecast"
 brew "terrahour"
 
 # ── Apps from Homebrew ────────────────────────────────────────────────
-cask "font-meslo-for-powerlevel10k"
+cask "font-meslo-lg-nerd-font"
 cask "ublue-os/experimental-tap/ghostty-linux"
 cask "ublue-os/experimental-tap/claude-desktop-linux"
 cask "claude-code@latest"

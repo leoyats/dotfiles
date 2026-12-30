@@ -1,9 +1,10 @@
 {
   "auto_install_extensions": {
-    "catppuccin-icons": true
+    "catppuccin-icons": true,
+    "tokyo-night": true
   },
   "terminal": {
-    "font_family": "MesloLGS NF"
+    "font_family": "MesloLGS Nerd Font"
   },
   "linux": {
     "terminal": {
@@ -51,7 +52,7 @@
   "buffer_font_size": 15,
   "theme": {
     "mode": "system",
-    "light": "One Light",
-    "dark": "One Dark"
+    "light": "Tokyo Night Light",
+    "dark": "Tokyo Night"
   }
 }

@@ -1,51 +1,56 @@
-# --- Тема та автоматичне перемикання Light/Dark ---
+# --- Theme, follows the system light/dark mode ---
 theme = dark:TokyoNight,light:TokyoNight Day
-# Сірий для підказок, годинника й рамок: у самих темах він майже зливається з фоном.
-# Цей читається і на темному, і на світлому
+# Grey for suggestions, the clock and borders: in the themes themselves it nearly blends into the background.
+# This one can be read on both the dark and the light one
 palette = 8=#737aa2
 
 {{ if eq .chezmoi.os "linux" -}}
-# --- Оболонка ---
-# zsh з Homebrew лише в Ghostty; системна оболонка лишається bash
+# --- Shell ---
+# Homebrew's zsh in Ghostty only; the login shell stays bash
 command = /home/linuxbrew/.linuxbrew/bin/zsh
 
 {{ end -}}
-# --- Шрифт та типографіка ---
-font-family = MesloLGS NF
+# On remote servers: install Ghostty's terminfo there, or fall back to xterm-256color
+shell-integration-features = ssh-env,ssh-terminfo
+
+# --- Font ---
+font-family = MesloLGS Nerd Font
 {{ if eq .chezmoi.os "darwin" -}}
 font-size = 15
 {{ else -}}
-# Linux рахує пункти від 96 dpi, а не 72: 11.25 тут = 15 на Mac
+# Linux counts points from 96 dpi, not 72: 11.25 here = 15 on a Mac
 font-size = 11.25
 {{ end -}}
 adjust-cell-height = 10%
 font-thicken = true
 
-# --- Відступи (Padding) ---
+# --- Padding ---
 window-padding-x = 6
 window-padding-y = 6
 
-# --- Прозорість та розмиття (Glass / macOS Blur) ---
+# --- Transparency and blur ---
 background-opacity = 0.85
 background-blur = 40
 
-# --- macOS Світлофори (Titlebar) ---
-# Робить смугу прозорою, зберігаючи світлофорні кнопки закриття/згортання
+# --- macOS ---
+# Transparent title bar that keeps the close / minimize buttons
 macos-titlebar-style = transparent
+# Left Option works as Alt (Alt-C in fzf) with any keyboard layout; right Option still types symbols
+macos-option-as-alt = left
 
-# --- Курсор ---
+# --- Cursor ---
 cursor-style = bar
 cursor-style-blink = true
 
-# --- Підтвердження при закритті ---
-# true = питає лише якщо в терміналі щось запущено (на голому промпті закриває одразу)
+# --- Closing ---
+# true = ask only if something is running (at an empty prompt it closes at once)
 confirm-close-surface = true
 
-# Автоматично закривати Ghostty повністю при закритті останнього вікна
+# Quit Ghostty when its last window is closed
 quit-after-last-window-closed = true
 
-# --- Сповіщення про довгі команди ---
-# Команда працювала понад 10 с, а Ghostty не у фокусі: macOS покаже сповіщення (Ghostty 1.3+)
+# --- Notifications about long commands ---
+# A command ran for over 10 s and Ghostty isn't focused: the system shows a notification (Ghostty 1.3+)
 notify-on-command-finish = unfocused
 notify-on-command-finish-action = no-bell,notify
 notify-on-command-finish-after = 10s

@@ -91,7 +91,7 @@ An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to swit
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
 | **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps, global npm packages and Cargo packages from `~/.Brewfile`; on Bazzite, formulae, casks and Flatpaks from `~/.Brewfile-linux` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows the system light/dark mode |
-| **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; Claude as an external agent |
+| **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; Tokyo Night; Claude as an external agent |
 | **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | macOS only. Installed into `~/Applications`; settings aren't tracked here |
 | **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, lazy-loaded nvm, Oh My Zsh–style git aliases |
 | **Prompt** | [Starship](https://starship.rs/) | Folder and git branch in pills, the rest as quiet text; exit code and duration on the right |
@@ -139,15 +139,15 @@ so the script only sets up the dotfiles:
 
 Not synced on purpose: `gh auth login` and SSH keys, set them up per user.
 Yazi plugins, Node.js versions, Cargo packages (`cargo install metrocity`) and WebStorm (it lives in `~/Applications`) are per user too.
-So is the MesloLGS NF font; to share it, run once from the Homebrew owner's account:
-`sudo cp ~/Library/Fonts/MesloLGS* /Library/Fonts/`.
+So is the MesloLGS Nerd Font; to share it, run once from the Homebrew owner's account:
+`sudo cp ~/Library/Fonts/MesloLGSNerdFont-* /Library/Fonts/`.
 To pull later changes: `chezmoi update`.
 
 ### Bazzite
 
 Homebrew belongs to the first user, and `install-linux.sh` stops for anyone else. The tools are shared, so apply only the configs:
 `chezmoi init --apply leoyats/dotfiles`, then in Ghostty `ya pkg install`, `nvm install --lts`, `gh auth login`.
-The MesloLGS NF font is per user: copy it to `~/.local/share/fonts`.
+The MesloLGS Nerd Font is per user: copy it to `~/.local/share/fonts`.
 
 ## Everyday use
 
@@ -245,6 +245,7 @@ with `chezmoi edit ~/.gitconfig`.
 ## What's tracked
 
 `.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse` (macOS).
+In `~/.claude/settings.json` only the status line is managed, Claude Code keeps the rest of the file itself.
 
 Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.
 The exception is `image-view`, our own plugin: it lives in `dot_config/yazi/plugins/image-view.yazi`.
