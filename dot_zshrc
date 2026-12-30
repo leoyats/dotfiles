@@ -85,6 +85,7 @@ zstyle ':completion:*' list-colors ''
 zstyle ':completion:*' special-dirs true
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${ZSH_COMPDUMP:h}/compcache"
+zstyle ':completion:*:*:-command-:*:*' tag-order 'aliases functions builtins commands reserved-words' '-'   # no variables among commands
 zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
 
 # ── Keys (emacs-style, like before) ───────────────────────────────────
@@ -159,22 +160,31 @@ _init_file() {
 # ── Tools ─────────────────────────────────────────────────────────────
 (( $+commands[bat] ))    && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 _init_file zoxide init zsh && source $REPLY   # z <dir>, zi = interactive
-# z <Tab> — folders here (like cd), then matches from zoxide's database.
+# z <Tab> — folders here (like cd), then visited ones from zoxide's database: names that start
+# with the typed text; if there are none at all, any match. 1st Tab lists, 2nd starts choosing.
 if (( $+functions[__zoxide_z_complete] && $+functions[compdef] )); then
   _z_tab() {
     if (( CURRENT != 2 )); then __zoxide_z_complete; return; fi
     local ret=1 q=${(Q)PREFIX}
     _cd -/ && ret=0
-    if [[ -n $q && $q != [-+~/.]* && $q != */* ]]; then
-      local -a hits near
-      hits=(${(f)"$(command zoxide query --list --exclude "$PWD" -- "$q" 2>/dev/null | head -8)"})
-      near=($PWD/*(N))
-      hits=(${hits:|near})
-      if (( $#hits )); then
-        hits=("${(@D)hits}")
-        compadd -Q -U -V zoxide -S '' -- "${hits[@]}" && ret=0
-        compstate[insert]=menu
-      fi
+    [[ -n $q && $q != [-+~/.]* && $q != */* ]] || return ret
+    local -i here=$(( ret == 0 )) w
+    local -a hits near starts show expl
+    hits=(${(f)"$(command zoxide query --list --exclude "$PWD" -- "$q" 2>/dev/null)"})
+    near=($PWD/*(N))
+    hits=(${hits:|near})
+    starts=(${(M)hits:#*/(#i)${(b)q}[^/]#})
+    if (( $#starts || here )); then hits=($starts); fi
+    hits=($hits[1,8])
+    (( $#hits )) || return ret
+    # One per line: name, then where it is
+    w=${#${(O@)${hits:t}//?/x}[1]}
+    show=(${hits/(#m)*/${(r:w:)${MATCH:t}}  ${(D)MATCH:h}})
+    show=("${(@)show//\\ / }")
+    _description -V zoxide expl 'visited'
+    compadd "$expl[@]" -Q -U -S '' -l -d show -- "${(@D)hits}" && ret=0
+    if [[ -n $compstate[old_list] ]]; then compstate[insert]=menu
+    elif (( $#hits + here > 1 )); then compstate[insert]= compstate[list]='list force'
     fi
     return ret
   }
