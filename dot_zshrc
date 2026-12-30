@@ -132,9 +132,25 @@ alias brewup='brew update && brew bundle --file=~/.Brewfile && brew upgrade && b
 if (( $+commands[zed] )); then export EDITOR="zed --wait"; else export EDITOR="nano"; fi
 export VISUAL="$EDITOR"
 
+# ── Startup cache ─────────────────────────────────────────────────────
+# Tools like Starship print the same setup script on every start: keep it in a file instead of
+# running them each time. The file name holds the tool's real path with its version, so an
+# upgrade makes a new one. Reset: rm ~/.cache/zsh/init-*
+# Usage: _init_file <tool> <args…> && source $REPLY
+_init_file() {
+  local bin=${commands[$1]:A} dir=${ZSH_COMPDUMP:h}
+  [[ -n $bin ]] || return 1
+  REPLY=$dir/init-$1${bin//\//-}.zsh
+  [[ -s $REPLY ]] && return 0
+  command rm -f -- $dir/init-$1-*(N)
+  "$@" >| $REPLY.$$ && [[ -s $REPLY.$$ ]] && command mv -f -- $REPLY.$$ $REPLY && return 0
+  command rm -f -- $REPLY.$$
+  return 1
+}
+
 # ── Tools ─────────────────────────────────────────────────────────────
 (( $+commands[bat] ))    && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"   # z <dir>, zi = interactive
+_init_file zoxide init zsh && source $REPLY   # z <dir>, zi = interactive
 # z <Tab> — folders here (like cd), then matches from zoxide's database.
 if (( $+functions[__zoxide_z_complete] && $+functions[compdef] )); then
   _z_tab() {
@@ -171,7 +187,7 @@ if (( $+commands[fzf] )); then
   fi
   (( $+commands[bat] )) && export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range=:300 {}' --preview-window=right,60%"
   export FZF_ALT_C_OPTS="--preview 'ls -la {} | head -60'"
-  source <(fzf --zsh)
+  _init_file fzf --zsh && source $REPLY
 fi
 
 # lg — lazygit; switch repos inside and the shell follows on exit (Q = stay where you were).
@@ -200,7 +216,24 @@ y() {
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # ── Prompt & plugins (keep last, in this order) ───────────────────────
-(( $+commands[starship] )) && eval "$(starship init zsh)"
+if _init_file starship init zsh --print-full-init; then
+  source $REPLY
+  # Right side, drawn by zsh so Starship runs once per prompt, not twice:
+  # exit code, duration from 2 s, background jobs, clock.
+  _right_prompt() {
+    local -i s=$(( ${STARSHIP_DURATION:-0} / 1000 ))
+    local took=
+    if   (( s >= 3600 )); then took="$(( s / 3600 ))h$(( s % 3600 / 60 ))m"
+    elif (( s >= 60 ));   then took="$(( s / 60 ))m$(( s % 60 ))s"
+    elif (( s >= 2 ));    then took="${s}s"
+    fi
+    RPROMPT=
+    (( ${STARSHIP_CMD_STATUS:-0} )) && RPROMPT="%F{red}✘ $STARSHIP_CMD_STATUS%f "
+    [[ -n $took ]] && RPROMPT+="%F{yellow}$took%f "
+    RPROMPT+='%(1j.%F{blue}⚙ %j%f .)%F{8}%D{%H:%M}%f'
+  }
+  precmd_functions+=(_right_prompt)
+fi
 # Grey suggestions: history first, then what Tab would offer. Skip `z foo <more>`: it would open fzf.
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_COMPLETION_IGNORE='z * *'

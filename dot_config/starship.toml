@@ -9,8 +9,7 @@ format = """
 ( $nodejs$bun$python)( $docker_context)\
 $line_break$character"""
 
-# Right side of the input line: only when there is something to say, plus a dim clock
-right_format = "$status$cmd_duration$jobs$time"
+# The right side (exit code, duration, jobs, clock) is drawn by zsh: _right_prompt in ~/.zshrc
 continuation_prompt = "[┆ ](bright-black)"
 palette = "main"
 
@@ -75,23 +74,6 @@ format = '[ $context](blue)'
 [character]
 success_symbol = '[❯](bold green)'
 error_symbol = '[❯](bold red)'
-
-[status]
-disabled = false
-format = '[✘ $status( $signal_name)](red) '
-
-[cmd_duration]
-min_time = 2000
-format = '[$duration](yellow) '
-
-[jobs]
-number_threshold = 1
-format = '[⚙ $number](blue) '
-
-[time]
-disabled = false
-time_format = "%R"
-format = '[$time](bright-black)'
 
 # ── Claude Code status line ───────────────────────────
 [claude_model]
