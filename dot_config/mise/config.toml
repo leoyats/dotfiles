@@ -1,0 +1,11 @@
+# ~/.config/mise/config.toml — Node.js and the global npm CLIs, the same on macOS and Bazzite
+# Add one: mise use -g npm:<package>, then chezmoi re-add ~/.config/mise/config.toml
+[tools]
+node = "lts"
+pnpm = "latest"
+"npm:@angular/cli" = "latest"
+"npm:@fission-ai/openspec" = "latest"
+
+[settings]
+# In a project use the version from its .nvmrc or .node-version
+idiomatic_version_file_enable_tools = ["node"]

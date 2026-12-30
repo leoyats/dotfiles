@@ -31,11 +31,7 @@ chezmoi init
 chezmoi apply
 
 info "Installing apps and tools from ~/.Brewfile-linux..."
-# npm packages wait for nvm's Node.js: without npm, brew bundle would install its own Node
-BUNDLE="$(mktemp)"
-trap 'rm -f "$BUNDLE"' EXIT
-grep -vE '^npm ' "$HOME/.Brewfile-linux" > "$BUNDLE"
-if ! "$BREW" bundle --file="$BUNDLE"; then
+if ! "$BREW" bundle --file="$HOME/.Brewfile-linux"; then
   warn "Some entries failed. Run this script again to see which."
 fi
 
@@ -47,7 +43,9 @@ if command -v ya >/dev/null 2>&1; then
   ya pkg install || warn "Run 'ya pkg install' by hand."
 fi
 
-info "Done. Open Ghostty, then:"
-echo "  nvm install --lts"
-echo "  npm install -g @angular/cli @fission-ai/openspec pnpm"
-echo "  gh auth login"
+if command -v mise >/dev/null 2>&1; then
+  info "Installing Node.js and npm CLIs..."
+  mise install || warn "Run 'mise install' by hand."
+fi
+
+info "Done. Open Ghostty, then: gh auth login"

@@ -40,13 +40,6 @@ What the script doesn't do:
 
 1. Log in to GitHub: `gh auth login`.
 2. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
-3. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
-   the second `brew bundle` then adds the global npm packages:
-
-   ```bash
-   nvm install --lts      # in a new terminal window
-   brew bundle --file=~/.Brewfile
-   ```
 
 ### Bazzite
 
@@ -58,13 +51,7 @@ bash ~/.local/share/chezmoi/install-linux.sh
 ```
 
 It uses the Homebrew that comes with Bazzite and never touches the system image (no `rpm-ostree`).
-Yazi plugins are installed too. Then, in Ghostty:
-
-```bash
-nvm install --lts
-npm install -g @angular/cli @fission-ai/openspec pnpm
-gh auth login
-```
+Yazi plugins, Node.js and the npm CLIs are installed too. Then, in Ghostty: `gh auth login`.
 
 An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
 
@@ -89,11 +76,12 @@ An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to swit
 | :--- | :--- | :--- |
 | **Bootstrap** | [`install.sh`](install.sh), [`install-linux.sh`](install-linux.sh) | Applies dotfiles, runs the Brewfile; on macOS installs Homebrew first |
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
-| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps, global npm packages and Cargo packages from `~/.Brewfile`; on Bazzite, formulae, casks and Flatpaks from `~/.Brewfile-linux` |
+| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps and Cargo packages from `~/.Brewfile`; on Bazzite, formulae, casks and Flatpaks from `~/.Brewfile-linux` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows the system light/dark mode |
 | **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; Tokyo Night; Claude as an external agent |
 | **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | macOS only. Installed into `~/Applications`; settings aren't tracked here |
-| **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, lazy-loaded nvm, Oh My Zsh–style git aliases |
+| **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, Oh My Zsh–style git aliases |
+| **Node.js** | [mise](https://mise.jdx.dev/) | Node, pnpm and global npm CLIs from `~/.config/mise/config.toml`; follows a project's `.nvmrc` |
 | **Prompt** | [Starship](https://starship.rs/) | Folder and git branch in pills, the rest as quiet text; exit code and duration on the right |
 | **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs (two columns on wide windows), GitHub login, SSH commit signing |
 | **Git UI** | [lazygit](https://github.com/jesseduffield/lazygit) | `lg`: browse changes file by file, stage, commit, push; diffs rendered by delta or difftastic |
@@ -110,7 +98,6 @@ An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to swit
 | **Install script** | `install.sh` | `install-linux.sh` |
 | **Package list** | `~/.Brewfile` | `~/.Brewfile-linux` |
 | **GUI apps** | casks, App Store | Flathub, a few casks |
-| **Global npm packages** | in the Brewfile | `npm install -g`: `brew bundle` can't see nvm's Node there |
 | **zsh** | login shell | started by Ghostty and Zed, the login shell stays bash |
 | **Homebrew on `PATH`** | before the system folders | after them, so it can't replace things like `dbus` |
 | **Mouse** | LinearMouse config | KDE System Settings, not tracked |
@@ -138,7 +125,7 @@ so the script only sets up the dotfiles:
 - `.zshrc` puts Homebrew on `PATH` by itself and trusts its completions even though another user owns them.
 
 Not synced on purpose: `gh auth login` and SSH keys, set them up per user.
-Yazi plugins, Node.js versions, Cargo packages (`cargo install metrocity`) and WebStorm (it lives in `~/Applications`) are per user too.
+Yazi plugins, Node.js and npm CLIs, Cargo packages (`cargo install metrocity`) and WebStorm (it lives in `~/Applications`) are per user too.
 So is the MesloLGS Nerd Font; to share it, run once from the Homebrew owner's account:
 `sudo cp ~/Library/Fonts/MesloLGSNerdFont-* /Library/Fonts/`.
 To pull later changes: `chezmoi update`.
@@ -146,7 +133,7 @@ To pull later changes: `chezmoi update`.
 ### Bazzite
 
 Homebrew belongs to the first user, and `install-linux.sh` stops for anyone else. The tools are shared, so apply only the configs:
-`chezmoi init --apply leoyats/dotfiles`, then in Ghostty `ya pkg install`, `nvm install --lts`, `gh auth login`.
+`chezmoi init --apply leoyats/dotfiles`, then in Ghostty `ya pkg install`, `mise install`, `gh auth login`.
 The MesloLGS Nerd Font is per user: copy it to `~/.local/share/fonts`.
 
 ## Everyday use
@@ -161,7 +148,8 @@ chezmoi apply                # write changes to $HOME
 chezmoi cd                   # jump to the repo, then commit & push
 
 ujust update                                       # Bazzite only: the system, Flatpaks and Homebrew
-brewup                                             # install missing, upgrade everything, clean up
+brewup                                             # install missing, upgrade everything (Node and npm CLIs too), clean up
+mise use -g npm:<package>                          # add a global npm CLI, then: chezmoi re-add ~/.config/mise/config.toml
 brew bundle --file=~/.Brewfile                     # install anything missing
 brew bundle cleanup --file=~/.Brewfile             # list extras, then asks to remove them (answer n to keep)
 brew bundle dump --file=~/.Brewfile --force        # regenerate from what's installed
@@ -244,7 +232,7 @@ with `chezmoi edit ~/.gitconfig`.
 
 ## What's tracked
 
-`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse` (macOS).
+`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `mise` (Node.js, npm CLIs), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse` (macOS).
 In `~/.claude/settings.json` only the status line is managed, Claude Code keeps the rest of the file itself.
 
 Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.

@@ -23,33 +23,11 @@ fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 # Homebrew's zsh doesn't look where the system keeps completions (systemctl, flatpak, podman, …)
 [[ $OSTYPE == linux* ]] && fpath+=(/usr/share/zsh/site-functions(N))
 
-# ── Node via nvm, without the ~0.5 s startup cost ─────────────────────
-# node/npm/npx and global CLIs (ng, openspec, …) from the default version are
-# on PATH immediately; nvm itself loads only the first time you run `nvm`.
-# Node versions live in ~/.nvm; nvm.sh comes from Homebrew (or from ~/.nvm if it was
-# installed there with nvm's own script).
-export NVM_DIR="$HOME/.nvm"
-if [[ -d "$NVM_DIR/versions/node" ]]; then
-  # Follow aliases to a version: default -> lts/* -> lts/<name> -> v24.1.0
-  _nvm_def=default
-  repeat 5; do [[ -f "$NVM_DIR/alias/$_nvm_def" ]] || break; _nvm_def="$(<"$NVM_DIR/alias/$_nvm_def")"; done
-  _nvm_bin=("$NVM_DIR"/versions/node/v${_nvm_def#v}(|.*)/bin(NnOn[1]))   # "22" = the newest 22.x
-  (( ${#_nvm_bin} )) || _nvm_bin=("$NVM_DIR"/versions/node/*/bin(NnOn[1]))   # fallback: newest
-  (( ${#_nvm_bin} )) && path=("${_nvm_bin[1]}" $path)
-  unset _nvm_bin _nvm_def
-fi
-nvm() {
-  local sh
-  for sh in "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" "$NVM_DIR/nvm.sh"; do
-    [[ -s $sh ]] || continue
-    [[ -d $NVM_DIR ]] || mkdir -p "$NVM_DIR"
-    unfunction nvm
-    source "$sh" --no-use
-    nvm "$@"
-    return
-  done
-  print -u2 "nvm not found: brew install nvm"; return 1
-}
+# ── Node and npm CLIs via mise ────────────────────────────────────────
+# The list is in ~/.config/mise/config.toml. A shim starts the version the current project asks for
+# (.nvmrc), otherwise the global one. Only shims, no `mise activate`: it would run before every prompt,
+# and its script can't go to the startup cache below, because it has the current PATH written inside.
+path=("$HOME/.local/share/mise/shims" $path)
 
 # ── Options ───────────────────────────────────────────────────────────
 setopt AUTO_CD                # type a folder name to cd into it
@@ -142,13 +120,14 @@ alias gm='git merge' grb='git rebase' grbi='git rebase --interactive' grbc='git 
 alias grs='git restore' gsta='git stash push' gstp='git stash pop'
 
 if [[ $OSTYPE == linux* ]]; then BREWFILE=~/.Brewfile-linux; else BREWFILE=~/.Brewfile; fi
-# One failed entry (App Store, npm) must not stop the upgrade and the cleanup
+# One failed entry (an App Store app, a cask) must not stop the upgrade and the cleanup
 brewup() {
   local failed=0
   brew update || return
   brew bundle --file="$BREWFILE" || failed=1
   brew upgrade || failed=1
   brew cleanup
+  if (( $+commands[mise] )); then mise upgrade || failed=1; fi   # Node, npm CLIs
   (( failed )) && print -u2 "brewup: something failed, see the messages above"
   return $failed
 }

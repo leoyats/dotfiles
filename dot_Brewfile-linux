@@ -36,7 +36,7 @@ brew "sevenzip"
 brew "sqlite"
 
 # ── Other CLI ─────────────────────────────────────────────────────────
-brew "nvm"
+brew "mise"   # Node.js and npm CLIs: ~/.config/mise/config.toml
 brew "smartmontools"
 brew "yt-dlp"
 
@@ -70,9 +70,6 @@ flatpak "org.jellyfin.JellyfinDesktop"
 flatpak "org.keepassxc.KeePassXC"
 flatpak "org.libreoffice.LibreOffice"
 flatpak "io.github.jonmagon.kdiskmark"
-
-# Global npm packages are not here: brew bundle can't see nvm's Node. By hand:
-# npm install -g @angular/cli @fission-ai/openspec pnpm
 
 # metrocity needs the whole Rust toolchain and a system C linker. To add it:
 # brew "rust"

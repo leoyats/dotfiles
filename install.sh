@@ -54,20 +54,12 @@ fi
 # 3. Apps, CLI tools, zsh plugins, Starship
 if (( OWN_BREW )); then
   info "Installing everything from ~/.Brewfile..."
-  # On a new Mac npm packages wait for nvm's Node.js: without npm, brew bundle would install its own Node
-  BUNDLE="$(mktemp)"
-  if command -v npm >/dev/null 2>&1; then
-    cp "$HOME/.Brewfile" "$BUNDLE"
-  else
-    grep -vE '^npm ' "$HOME/.Brewfile" > "$BUNDLE"
-  fi
-  if ! brew bundle --file="$BUNDLE"; then
+  if ! brew bundle --file="$HOME/.Brewfile"; then
     warn "Some Brewfile entries failed. Run 'brew bundle --file=~/.Brewfile' again to see which."
   fi
-  rm -f "$BUNDLE"
 else
   info "Checking that the shared Homebrew has everything from ~/.Brewfile..."
-  # Only what Homebrew shares: npm and Cargo packages are per user, mas needs the owner.
+  # Only what Homebrew shares: Cargo packages are per user, mas needs the owner.
   SHARED_BREWFILE="$(mktemp)"
   grep -E '^(tap|brew|cask) ' "$HOME/.Brewfile" > "$SHARED_BREWFILE"
   if ! brew bundle check --file="$SHARED_BREWFILE" --no-upgrade >/dev/null 2>&1; then
@@ -85,7 +77,10 @@ if command -v ya >/dev/null 2>&1; then
   ya pkg install || warn "Run 'ya pkg install' by hand."
 fi
 
-info "Done. Open Ghostty, then:"
-echo "  nvm install --lts"
-(( OWN_BREW )) && echo "  brew bundle --file=~/.Brewfile   # global npm packages"
-echo "  gh auth login"
+# 6. Node.js and npm CLIs (per user; the list is in ~/.config/mise/config.toml)
+if command -v mise >/dev/null 2>&1; then
+  info "Installing Node.js and npm CLIs..."
+  mise install || warn "Run 'mise install' by hand."
+fi
+
+info "Done. Open Ghostty, then: gh auth login"

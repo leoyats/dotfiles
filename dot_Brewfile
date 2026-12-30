@@ -41,8 +41,8 @@ brew "lazygit"
 brew "linecast"
 # Mac App Store command-line interface
 brew "mas"
-# Manage multiple Node.js versions
-brew "nvm"
+# Node.js versions and global npm CLIs: the list is in ~/.config/mise/config.toml
+brew "mise"
 # Converts documents: Word, Excel, PowerPoint, EPUB previews in Yazi
 brew "pandoc"
 # PDF rendering library (based on the xpdf-3.0 code base)
@@ -149,8 +149,5 @@ mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
 mas "Pine Player", id: 1112075769
 mas "RunCat", id: 1429033973
-npm "@angular/cli"
-npm "@fission-ai/openspec"
-npm "pnpm"
 # Animated pixel-art terminal screensaver
 cargo "metrocity"
