@@ -107,7 +107,7 @@ desc = "Compress selected files"
 # Jumps (built in: g h home, g c ~/.config, g d Downloads)
 [[mgr.prepend_keymap]]
 on   = [ "g", "p" ]
-run  = 'cd "~/My Files Local/Projects"'
+run  = {{ if eq .chezmoi.os "darwin" }}'cd "~/My Files Local/Projects"'{{ else }}"cd ~/Projects"{{ end }}
 desc = "Go to Projects"
 
 [[mgr.prepend_keymap]]

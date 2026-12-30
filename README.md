@@ -76,6 +76,18 @@ What the script doesn't do:
 
 </details>
 
+## Bazzite (KDE)
+
+Put this repo in `~/.local/share/chezmoi`, then:
+
+```bash
+bash ~/.local/share/chezmoi/install-linux.sh
+```
+
+Packages are in `~/.Brewfile-linux` (Homebrew, Flathub, npm). Afterwards, in Ghostty:
+`nvm install --lts` first, then `brewup` (adds the npm packages), `gh auth login`.
+The login shell stays bash: only Ghostty starts zsh.
+
 ## Second macOS user
 
 For example, a work profile on the same Mac.

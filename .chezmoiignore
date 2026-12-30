@@ -1,5 +1,15 @@
 # Repo-only files: do not copy them into $HOME
 README.md
 install.sh
+install-linux.sh
 assets
 assets/**
+
+# Per-OS files
+{{ if eq .chezmoi.os "darwin" }}
+.Brewfile-linux
+{{ else }}
+.Brewfile
+.config/linearmouse
+.config/linearmouse/**
+{{ end }}

@@ -1,9 +1,20 @@
 # --- Тема та автоматичне перемикання Light/Dark ---
 theme = dark:TokyoNight,light:TokyoNight Day
 
+{{ if eq .chezmoi.os "linux" -}}
+# --- Оболонка ---
+# zsh з Homebrew лише в Ghostty; системна оболонка лишається bash
+command = /home/linuxbrew/.linuxbrew/bin/zsh
+
+{{ end -}}
 # --- Шрифт та типографіка ---
 font-family = MesloLGS NF
+{{ if eq .chezmoi.os "darwin" -}}
 font-size = 15
+{{ else -}}
+# Linux рахує пункти від 96 dpi, а не 72: 11.25 тут = 15 на Mac
+font-size = 11.25
+{{ end -}}
 adjust-cell-height = 10%
 font-thicken = true
 
@@ -13,7 +24,7 @@ window-padding-y = 6
 
 # --- Прозорість та розмиття (Glass / macOS Blur) ---
 background-opacity = 0.85
-background-blur-radius = 40
+background-blur = 40
 
 # --- macOS Світлофори (Titlebar) ---
 # Робить смугу прозорою, зберігаючи світлофорні кнопки закриття/згортання

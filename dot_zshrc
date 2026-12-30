@@ -9,6 +9,12 @@ if [[ -z $HOMEBREW_PREFIX && -x /opt/homebrew/bin/brew ]]; then
   export HOMEBREW_PREFIX=/opt/homebrew HOMEBREW_CELLAR=/opt/homebrew/Cellar HOMEBREW_REPOSITORY=/opt/homebrew
   path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
 fi
+# Bazzite: brew goes after the system folders, so it can't replace things like dbus
+if [[ $OSTYPE == linux* && -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  : ${HOMEBREW_PREFIX:=/home/linuxbrew/.linuxbrew}
+  export HOMEBREW_PREFIX HOMEBREW_CELLAR=$HOMEBREW_PREFIX/Cellar HOMEBREW_REPOSITORY=$HOMEBREW_PREFIX/Homebrew
+  path=($path $HOMEBREW_PREFIX/bin $HOMEBREW_PREFIX/sbin)
+fi
 : ${HOMEBREW_PREFIX:=/opt/homebrew}
 path=("$HOME/.local/bin" $path "$HOME/.cargo/bin")
 fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
@@ -106,6 +112,7 @@ bindkey '\e\e' _sudo_toggle
 alias ..='cd ..' ...='cd ../..' ....='cd ../../..'
 alias l='ls -lah' ll='ls -lh' la='ls -lAh' md='mkdir -p'
 alias grep='grep --color=auto'
+[[ $OSTYPE == linux* ]] && alias ls='ls --color=auto'   # GNU ls ignores CLICOLOR
 
 # Git — the Oh My Zsh names you already know
 git_main_branch() {
@@ -126,7 +133,8 @@ alias glo='git log --oneline --decorate' glog='git log --oneline --decorate --gr
 alias gm='git merge' grb='git rebase' grbi='git rebase --interactive' grbc='git rebase --continue' grba='git rebase --abort'
 alias grs='git restore' gsta='git stash push' gstp='git stash pop'
 
-alias brewup='brew update && brew bundle --file=~/.Brewfile && brew upgrade && brew cleanup'
+if [[ $OSTYPE == linux* ]]; then BREWFILE=~/.Brewfile-linux; else BREWFILE=~/.Brewfile; fi
+alias brewup='brew update && brew bundle --file=$BREWFILE && brew upgrade && brew cleanup'
 
 # ── Editor ────────────────────────────────────────────────────────────
 if (( $+commands[zed] )); then export EDITOR="zed --wait"; else export EDITOR="nano"; fi
@@ -212,12 +220,18 @@ y() {
   rm -f -- "$tmp"
 }
 
-# terrahour — uses its own colors, not the terminal's: pick the theme by macOS light/dark mode.
+# terrahour — uses its own colors, not the terminal's: pick the theme by the system light/dark mode.
 # Another one for a single run: terrahour --theme nord
 if (( $+commands[terrahour] )); then
   terrahour() {
     local theme=light
-    [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == Dark ]] && theme=midnight
+    if [[ $OSTYPE == linux* ]]; then
+      # KDE and GNOME both answer here: 1 = dark
+      [[ "$(busctl --user call org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop \
+        org.freedesktop.portal.Settings ReadOne ss org.freedesktop.appearance color-scheme 2>/dev/null)" == *' 1' ]] && theme=midnight
+    else
+      [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == Dark ]] && theme=midnight
+    fi
     command terrahour --theme $theme "$@"
   }
 fi

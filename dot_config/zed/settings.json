@@ -20,8 +20,7 @@
       "default_config_options": {
         "ultracode": true,
         "effort": "default",
-        "model": "opus",
-        "mode": "bypassPermissions"
+        "model": "opus"
       },
       "type": "registry"
     }

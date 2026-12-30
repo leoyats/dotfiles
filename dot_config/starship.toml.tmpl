@@ -4,7 +4,7 @@
 # Managed by chezmoi: chezmoi edit --apply ~/.config/starship.toml
 
 format = """
-[](accent)[󰀵](fg:black bg:accent)$directory[](accent)$hostname$username\
+[](accent)[{{ if eq .chezmoi.os "darwin" }}󰀵{{ else }}{{ end }}](fg:black bg:accent)$directory[](accent)$hostname$username\
 ( [](purple)$git_branch[](purple))$git_state$git_status\
 ( $nodejs$bun$python)( $docker_context)\
 $line_break$character"""
@@ -18,7 +18,7 @@ palette = "main"
 accent = "blue"
 
 [profiles]
-claude-code = "[](accent)[󰀵](fg:black bg:accent)$directory[](accent)( [](purple)$git_branch[](purple))$git_status  $claude_model$claude_context$claude_cost"
+claude-code = "[](accent)[{{ if eq .chezmoi.os "darwin" }}󰀵{{ else }}{{ end }}](fg:black bg:accent)$directory[](accent)( [](purple)$git_branch[](purple))$git_status  $claude_model$claude_context$claude_cost"
 
 # ── Where ─────────────────────────────────────────────
 [directory]

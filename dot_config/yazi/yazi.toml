@@ -29,10 +29,12 @@ wrap          = "yes"
 [opener]
 edit = [
   { run = 'open -a Zed %s', orphan = true, desc = "Zed", for = "macos" },
+  { run = 'zed %s', orphan = true, desc = "Zed", for = "linux" },
   { run = '${EDITOR:-nano} %s', block = true, desc = "$EDITOR (in terminal)" },
 ]
 reveal = [
   { run = 'open -R %s1', desc = "Reveal in Finder", for = "macos" },
+  { run = 'dolphin --select %s1', orphan = true, desc = "Reveal in Dolphin", for = "linux" },
 ]
 
 [open]
