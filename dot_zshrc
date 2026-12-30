@@ -48,8 +48,8 @@ export CLICOLOR=1             # colored `ls` on macOS
 
 # ── History (same format Oh My Zsh used, so ~/.zsh_history keeps working) ──
 HISTFILE="$HOME/.zsh_history"
-HISTSIZE=60000                # above SAVEHIST: room to drop duplicates first
-SAVEHIST=50000
+HISTSIZE=50000
+SAVEHIST=10000                # kept small on purpose: a bigger file slows down every start
 setopt EXTENDED_HISTORY       # store timestamps
 setopt SHARE_HISTORY          # share between open terminals
 setopt HIST_EXPIRE_DUPS_FIRST HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
