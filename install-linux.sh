@@ -47,4 +47,7 @@ if command -v ya >/dev/null 2>&1; then
   ya pkg install || warn "Run 'ya pkg install' by hand."
 fi
 
-info "Done. Open Ghostty, then: nvm install --lts && brewup && gh auth login"
+info "Done. Open Ghostty, then:"
+echo "  nvm install --lts"
+echo "  npm install -g @angular/cli @fission-ai/openspec pnpm"
+echo "  gh auth login"

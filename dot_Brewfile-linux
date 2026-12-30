@@ -70,7 +70,8 @@ flatpak "org.keepassxc.KeePassXC"
 flatpak "org.libreoffice.LibreOffice"
 flatpak "io.github.jonmagon.kdiskmark"
 
-# ── Global npm packages (after `nvm install --lts`) ───────────────────
+# Global npm packages are not here: brew bundle can't see nvm's Node. By hand:
+# npm install -g @angular/cli @fission-ai/openspec pnpm
 
 # metrocity needs the whole Rust toolchain and a system C linker. To add it:
 # brew "rust"

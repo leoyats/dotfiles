@@ -2,14 +2,15 @@
 
 # leoyats/dotfiles
 
-One command from a fresh Mac to a working setup
+One command from a fresh Mac or Bazzite PC to a working setup
 
 ![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-7aa2f7?style=flat-square&logo=apple&logoColor=white)
+![Bazzite](https://img.shields.io/badge/Bazzite-KDE%20Plasma-7dcfff?style=flat-square&logo=linux&logoColor=white)
 ![Zsh](https://img.shields.io/badge/Zsh-no%20framework-9ece6a?style=flat-square&logo=zsh&logoColor=white)
 ![Ghostty](https://img.shields.io/badge/Ghostty-Tokyo%20Night-bb9af7?style=flat-square)
 ![chezmoi](https://img.shields.io/badge/chezmoi-%2B%20Homebrew-e0af68?style=flat-square)
 
-[Quick start](#quick-start) · [Stack](#stack) · [Second user](#second-macos-user) · [Everyday use](#everyday-use) · [Cheat sheet](#cheat-sheet) · [What's tracked](#whats-tracked)
+[Quick start](#quick-start) · [Stack](#stack) · [macOS vs Bazzite](#macos-vs-bazzite) · [Second user](#second-user) · [Everyday use](#everyday-use) · [Cheat sheet](#cheat-sheet) · [What's tracked](#whats-tracked)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/lazygit-dark.png">
@@ -18,16 +19,19 @@ One command from a fresh Mac to a working setup
 
 </div>
 
-CLI tools, GUI apps and configs for **macOS** (Apple Silicon), installed with Homebrew and kept in sync with chezmoi.
-Terminal colors follow the macOS light/dark mode.
+CLI tools, GUI apps and configs for **macOS** (Apple Silicon) and **Bazzite** (KDE, x86_64), installed with Homebrew
+(plus Flathub on Bazzite) and kept in sync with chezmoi. One repo, one branch: the differences live inside the files.
+Terminal colors follow the system light/dark mode.
 
 ## Quick start
+
+Both scripts are safe to re-run: they skip whatever is already installed.
+
+### macOS
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/leoyats/dotfiles/main/install.sh)"
 ```
-
-The script is safe to re-run: it skips whatever is already installed.
 
 > [!NOTE]
 > Sign in to the App Store first, otherwise the `mas` apps in the Brewfile can't be installed.
@@ -45,27 +49,51 @@ What the script doesn't do:
    brew bundle --file=~/.Brewfile
    ```
 
+### Bazzite
+
+In the default terminal (Ptyxis):
+
+```bash
+git clone https://github.com/leoyats/dotfiles ~/.local/share/chezmoi
+bash ~/.local/share/chezmoi/install-linux.sh
+```
+
+It uses the Homebrew that comes with Bazzite and never touches the system image (no `rpm-ostree`).
+Yazi plugins are installed too. Then, in Ghostty:
+
+```bash
+nvm install --lts
+npm install -g @angular/cli @fission-ai/openspec pnpm
+gh auth login
+```
+
+An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
+
+> [!NOTE]
+> Ghostty and Claude Desktop come from `ublue-os/experimental-tap`, a staging tap without support.
+> If one of them breaks, look there first.
+
 ## Stack
 
 | Area | Tools |
 | :--- | :--- |
-| **Setup** | [chezmoi](https://www.chezmoi.io/) · [Homebrew](https://brew.sh) · [`install.sh`](install.sh) |
+| **Setup** | [chezmoi](https://www.chezmoi.io/) · [Homebrew](https://brew.sh) · [`install.sh`](install.sh) · [`install-linux.sh`](install-linux.sh) |
 | **Terminal** | [Ghostty](https://ghostty.org/) · Zsh · [Starship](https://starship.rs/) |
 | **Git** | [lazygit](https://github.com/jesseduffield/lazygit) · [delta](https://github.com/dandavison/delta) · [difftastic](https://github.com/Wilfred/difftastic) · [gh](https://cli.github.com/) |
 | **Files & search** | [Yazi](https://yazi-rs.github.io/) · [fzf](https://github.com/junegunn/fzf) · [zoxide](https://github.com/ajeetdsouza/zoxide) · [fd](https://github.com/sharkdp/fd) · [ripgrep](https://github.com/BurntSushi/ripgrep) · [bat](https://github.com/sharkdp/bat) |
-| **Editors** | [Zed](https://zed.dev/) · [WebStorm](https://www.jetbrains.com/webstorm/) |
+| **Editors** | [Zed](https://zed.dev/) · [WebStorm](https://www.jetbrains.com/webstorm/) (macOS) |
 
 <details>
 <summary>What each tool does here</summary>
 
 | Category | Tool | Description |
 | :--- | :--- | :--- |
-| **Bootstrap** | [`install.sh`](install.sh) | Installs Homebrew, applies dotfiles, runs the Brewfile |
+| **Bootstrap** | [`install.sh`](install.sh), [`install-linux.sh`](install-linux.sh) | Applies dotfiles, runs the Brewfile; on macOS installs Homebrew first |
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
-| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps, global npm packages and Cargo packages from `~/.Brewfile` |
-| **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
+| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps, global npm packages and Cargo packages from `~/.Brewfile`; on Bazzite, formulae, casks and Flatpaks from `~/.Brewfile-linux` |
+| **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows the system light/dark mode |
 | **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; Claude as an external agent |
-| **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | Installed into `~/Applications`; settings aren't tracked here |
+| **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | macOS only. Installed into `~/Applications`; settings aren't tracked here |
 | **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, lazy-loaded nvm, Oh My Zsh–style git aliases |
 | **Prompt** | [Starship](https://starship.rs/) | Folder and git branch in pills, the rest as quiet text; exit code and duration on the right |
 | **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs (two columns on wide windows), GitHub login, SSH commit signing |
@@ -76,19 +104,31 @@ What the script doesn't do:
 
 </details>
 
-## Bazzite (KDE)
+## macOS vs Bazzite
 
-Put this repo in `~/.local/share/chezmoi`, then:
+| | macOS | Bazzite |
+| :--- | :--- | :--- |
+| **Install script** | `install.sh` | `install-linux.sh` |
+| **Package list** | `~/.Brewfile` | `~/.Brewfile-linux` |
+| **GUI apps** | casks, App Store | Flathub, a few casks |
+| **Global npm packages** | in the Brewfile | `npm install -g`: `brew bundle` can't see nvm's Node there |
+| **zsh** | login shell | started by Ghostty only, the login shell stays bash |
+| **Homebrew on `PATH`** | before the system folders | after them, so it can't replace things like `dbus` |
+| **Mouse** | LinearMouse config | KDE System Settings, not tracked |
+| **`metrocity`** | Cargo, updated by `brewup` | not in the list, install it by hand |
 
-```bash
-bash ~/.local/share/chezmoi/install-linux.sh
-```
+What the Bazzite image or KDE already has isn't in `~/.Brewfile-linux`: btop, fastfetch, glow, Podman, Steam,
+and Dolphin, Ark, Gwenview, Haruna, Okular, Spectacle, KRunner in place of their macOS counterparts.
 
-Packages are in `~/.Brewfile-linux` (Homebrew, Flathub, npm). Afterwards, in Ghostty:
-`nvm install --lts` first, then `brewup` (adds the npm packages), `gh auth login`.
-The login shell stays bash: only Ghostty starts zsh.
+How the difference is written down:
 
-## Second macOS user
+- templates (`*.tmpl`) check `.chezmoi.os`: `.gitconfig`, `ghostty/config`, `starship.toml`, `yazi/keymap.toml`;
+- `.zshrc` checks `$OSTYPE`, `yazi.toml` uses `for = "macos"` / `for = "linux"`;
+- `.chezmoiignore` skips the files of the other system.
+
+## Second user
+
+### macOS
 
 For example, a work profile on the same Mac.
 Log in as that user and run the same one-liner. Homebrew and the apps in `/Applications` are shared by the whole Mac,
@@ -104,6 +144,12 @@ So is the MesloLGS NF font; to share it, run once from the Homebrew owner's acco
 `sudo cp ~/Library/Fonts/MesloLGS* /Library/Fonts/`.
 To pull later changes: `chezmoi update`.
 
+### Bazzite
+
+Homebrew belongs to the first user, and `install-linux.sh` stops for anyone else. The tools are shared, so apply only the configs:
+`chezmoi init --apply leoyats/dotfiles`, then in Ghostty `ya pkg install`, `nvm install --lts`, `gh auth login`.
+The MesloLGS NF font is per user: copy it to `~/.local/share/fonts`.
+
 ## Everyday use
 
 ```bash
@@ -115,6 +161,7 @@ chezmoi diff                 # see what apply would change
 chezmoi apply                # write changes to $HOME
 chezmoi cd                   # jump to the repo, then commit & push
 
+ujust update                                       # Bazzite only: the system and Flatpaks
 brewup                                             # alias: install missing, upgrade everything, clean up
 brew bundle --file=~/.Brewfile                     # install anything missing
 brew bundle cleanup --file=~/.Brewfile             # list extras, then asks to remove them (answer n to keep)
@@ -124,6 +171,13 @@ brew bundle dump --file=~/.Brewfile --force        # regenerate from what's inst
 > [!IMPORTANT]
 > After a `dump`, check that WebStorm's `appdir` is still `~/Applications` (Homebrew may write another
 > user's folder there), then run `chezmoi re-add ~/.Brewfile` and commit.
+
+On Bazzite use `~/.Brewfile-linux` in these commands; `brewup` picks the right file by itself.
+`.gitconfig`, `ghostty/config`, `starship.toml` and `yazi/keymap.toml` are templates: change them with `chezmoi edit`, not `re-add`.
+
+> [!CAUTION]
+> Don't run `brew bundle cleanup` on Bazzite: it can offer to remove the Flatpaks that come with the system,
+> because they aren't in `~/.Brewfile-linux`.
 
 Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads it, chezmoi doesn't track it.
 
@@ -190,7 +244,7 @@ with `chezmoi edit ~/.gitconfig`.
 
 ## What's tracked
 
-`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile`, and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse`.
+`.zshrc`, `.gitconfig` (template: name/email per user; delta and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse` (macOS).
 
 Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.
 The exception is `image-view`, our own plugin: it lives in `dot_config/yazi/plugins/image-view.yazi`.
