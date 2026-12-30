@@ -5,7 +5,9 @@
 typeset -U path fpath                # no duplicate entries
 # Homebrew on PATH even without `brew shellenv` in ~/.zprofile (e.g. a second macOS user).
 # Same variables brew shellenv sets, without spawning brew on every start.
-if [[ -z $HOMEBREW_PREFIX && -x /opt/homebrew/bin/brew ]]; then
+# Not skipped when HOMEBREW_PREFIX is already set: in a nested login shell (tmux, the terminal in Zed)
+# macOS moves the system folders back to the front of PATH.
+if [[ $OSTYPE == darwin* && -x /opt/homebrew/bin/brew ]]; then
   export HOMEBREW_PREFIX=/opt/homebrew HOMEBREW_CELLAR=/opt/homebrew/Cellar HOMEBREW_REPOSITORY=/opt/homebrew
   path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
 fi
@@ -18,6 +20,8 @@ fi
 : ${HOMEBREW_PREFIX:=/opt/homebrew}
 path=("$HOME/.local/bin" $path "$HOME/.cargo/bin")
 fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+# Homebrew's zsh doesn't look where the system keeps completions (systemctl, flatpak, podman, …)
+[[ $OSTYPE == linux* ]] && fpath+=(/usr/share/zsh/site-functions(N))
 
 # ── Node via nvm, without the ~0.5 s startup cost ─────────────────────
 # node/npm/npx and global CLIs (ng, openspec, …) from the default version are
@@ -68,12 +72,12 @@ ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}"
 [[ -d "${ZSH_COMPDUMP:h}" ]] || mkdir -p "${ZSH_COMPDUMP:h}"
 zmodload zsh/complist
 autoload -Uz compinit
-# Full rebuild (with the security check) at most once a day; otherwise reuse the dump.
+# Full rebuild (with the security check) once a day or after brew adds a completion; otherwise reuse the dump.
 _zdump_old=( "$ZSH_COMPDUMP"(N.mh+24) )   # non-empty if the dump is older than 24 h
 # Homebrew owned by another macOS user on this Mac: zsh would call its completion
 # folders "insecure" and skip them, so trust them explicitly (-u) instead of ignoring (-i).
 if [[ -O $HOMEBREW_PREFIX ]]; then _cflag=-i; else _cflag=-u; fi
-if (( ${#_zdump_old} )) || [[ ! -s $ZSH_COMPDUMP ]]; then
+if (( ${#_zdump_old} )) || [[ ! -s $ZSH_COMPDUMP || $HOMEBREW_PREFIX/share/zsh/site-functions -nt $ZSH_COMPDUMP ]]; then
   compinit $_cflag -d "$ZSH_COMPDUMP"
   touch -- "$ZSH_COMPDUMP"   # compinit leaves an unchanged dump alone, so its age would never reset
 else
@@ -138,10 +142,20 @@ alias gm='git merge' grb='git rebase' grbi='git rebase --interactive' grbc='git 
 alias grs='git restore' gsta='git stash push' gstp='git stash pop'
 
 if [[ $OSTYPE == linux* ]]; then BREWFILE=~/.Brewfile-linux; else BREWFILE=~/.Brewfile; fi
-alias brewup='brew update && brew bundle --file=$BREWFILE && brew upgrade && brew cleanup'
+# One failed entry (App Store, npm) must not stop the upgrade and the cleanup
+brewup() {
+  local failed=0
+  brew update || return
+  brew bundle --file="$BREWFILE" || failed=1
+  brew upgrade || failed=1
+  brew cleanup
+  (( failed )) && print -u2 "brewup: something failed, see the messages above"
+  return $failed
+}
 
 # ── Editor ────────────────────────────────────────────────────────────
-if (( $+commands[zed] )); then export EDITOR="zed --wait"; else export EDITOR="nano"; fi
+# Over SSH a Zed window would open on the other computer's screen
+if (( $+commands[zed] )) && [[ -z $SSH_CONNECTION ]]; then export EDITOR="zed --wait"; else export EDITOR="nano"; fi
 export VISUAL="$EDITOR"
 
 # ── Startup cache ─────────────────────────────────────────────────────

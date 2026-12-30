@@ -38,10 +38,9 @@ Both scripts are safe to re-run: they skip whatever is already installed.
 
 What the script doesn't do:
 
-1. Install the Yazi plugins: `ya pkg install`.
-2. Log in to GitHub: `gh auth login`.
-3. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
-4. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
+1. Log in to GitHub: `gh auth login`.
+2. Add an SSH key. Once it's in `~/.ssh`, run `chezmoi apply` to switch on commit signing.
+3. Install Node.js. nvm comes from Homebrew, but the first version has to be installed by hand;
    the second `brew bundle` then adds the global npm packages:
 
    ```bash
@@ -112,7 +111,7 @@ An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to swit
 | **Package list** | `~/.Brewfile` | `~/.Brewfile-linux` |
 | **GUI apps** | casks, App Store | Flathub, a few casks |
 | **Global npm packages** | in the Brewfile | `npm install -g`: `brew bundle` can't see nvm's Node there |
-| **zsh** | login shell | started by Ghostty only, the login shell stays bash |
+| **zsh** | login shell | started by Ghostty and Zed, the login shell stays bash |
 | **Homebrew on `PATH`** | before the system folders | after them, so it can't replace things like `dbus` |
 | **Mouse** | LinearMouse config | KDE System Settings, not tracked |
 | **`metrocity`** | Cargo, updated by `brewup` | not in the list, install it by hand |
@@ -161,8 +160,8 @@ chezmoi diff                 # see what apply would change
 chezmoi apply                # write changes to $HOME
 chezmoi cd                   # jump to the repo, then commit & push
 
-ujust update                                       # Bazzite only: the system and Flatpaks
-brewup                                             # alias: install missing, upgrade everything, clean up
+ujust update                                       # Bazzite only: the system, Flatpaks and Homebrew
+brewup                                             # install missing, upgrade everything, clean up
 brew bundle --file=~/.Brewfile                     # install anything missing
 brew bundle cleanup --file=~/.Brewfile             # list extras, then asks to remove them (answer n to keep)
 brew bundle dump --file=~/.Brewfile --force        # regenerate from what's installed
@@ -179,7 +178,8 @@ On Bazzite use `~/.Brewfile-linux` in these commands; `brewup` picks the right f
 > Don't run `brew bundle cleanup` on Bazzite: it can offer to remove the Flatpaks that come with the system,
 > because they aren't in `~/.Brewfile-linux`.
 
-Machine-specific or secret shell settings go in `~/.zshrc.local`: `.zshrc` loads it, chezmoi doesn't track it.
+Machine-specific or secret settings go in `~/.zshrc.local` (loaded by `.zshrc`) and `~/.gitconfig.local`
+(included by `.gitconfig`): chezmoi doesn't track them.
 
 ## Cheat sheet
 

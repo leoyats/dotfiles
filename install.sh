@@ -10,6 +10,9 @@ GITHUB_USER="leoyats"
 info() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[!]\033[0m %s\n' "$*"; }
 
+[[ "$(uname -s)" == Darwin ]] || { warn "This script is for macOS. On Bazzite use install-linux.sh."; exit 1; }
+[[ "$(uname -m)" == arm64 ]] || { warn "Apple Silicon only: the configs expect Homebrew in /opt/homebrew."; exit 1; }
+
 # 0. Xcode Command Line Tools (git, clang). Homebrew needs them.
 if ! xcode-select -p >/dev/null 2>&1; then
   info "Installing Xcode Command Line Tools..."
@@ -19,17 +22,10 @@ if ! xcode-select -p >/dev/null 2>&1; then
 fi
 
 # 1. Homebrew — look for an existing install first (it may belong to another user)
-find_brew() {
-  local b
-  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-    [[ -x "$b" ]] && { echo "$b"; return 0; }
-  done
-  return 1
-}
-if ! BREW="$(find_brew)"; then
+BREW=/opt/homebrew/bin/brew
+if [[ ! -x "$BREW" ]]; then
   info "Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  BREW="$(find_brew)"
 fi
 eval "$("$BREW" shellenv)"
 
@@ -83,4 +79,13 @@ fi
 # 4. Re-apply: some configs switch features on only when the tool is installed (e.g. delta in git)
 chezmoi apply
 
-info "Done. Open a new terminal window to load the new shell config."
+# 5. Yazi plugins (per user; the list is in ~/.config/yazi/package.toml)
+if command -v ya >/dev/null 2>&1; then
+  info "Installing Yazi plugins..."
+  ya pkg install || warn "Run 'ya pkg install' by hand."
+fi
+
+info "Done. Open Ghostty, then:"
+echo "  nvm install --lts"
+(( OWN_BREW )) && echo "  brew bundle --file=~/.Brewfile   # global npm packages"
+echo "  gh auth login"

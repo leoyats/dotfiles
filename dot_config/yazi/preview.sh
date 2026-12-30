@@ -28,8 +28,9 @@ doc() {
   [ "$(wc -c <"$file")" -lt 20000000 ] || { info; echo; echo 'Over 20 MB: too slow to preview'; return; }
   dir=${XDG_CACHE_HOME:-$HOME/.cache}/yazi-preview
   mkdir -p "$dir"
-  # path, size and date in the name: an edited file gets a new one
-  out=$dir/$(ls -lLd -- "$file" | cksum | tr ' ' -).md
+  # path, size and exact time in the name: an edited file gets a new one (GNU stat on Linux, BSD stat on macOS)
+  id=$(stat -Lc '%n %s %.Y' -- "$file" || stat -Lf '%N %z %Fm' -- "$file")
+  out=$dir/$(printf %s "$id" | cksum | tr ' ' -).md
   if [ ! -s "$out" ]; then
     find "$dir" -type f -mtime +7 -delete
     pandoc --sandbox -f "$1" -t gfm-raw_html --wrap=none -- "$file" | head -n 2000 >"$out.$$" && mv -f "$out.$$" "$out"

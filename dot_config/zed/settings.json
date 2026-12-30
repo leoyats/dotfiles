@@ -1,4 +1,17 @@
 {
+  "auto_install_extensions": {
+    "catppuccin-icons": true
+  },
+  "terminal": {
+    "font_family": "MesloLGS NF"
+  },
+  "linux": {
+    "terminal": {
+      "shell": {
+        "program": "/home/linuxbrew/.linuxbrew/bin/zsh"
+      }
+    }
+  },
   "outline_panel": {
     "dock": "left"
   },

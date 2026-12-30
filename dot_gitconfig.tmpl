@@ -83,3 +83,7 @@
 [tag]
 	gpgsign = true
 {{- end }}
+
+# Settings of this computer only (not tracked by chezmoi). Last, so it wins; a missing file is fine
+[include]
+	path = ~/.gitconfig.local

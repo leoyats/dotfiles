@@ -19,8 +19,6 @@ brew "fastfetch"
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Create thumbnails for your video files
-brew "ffmpegthumbnailer"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # Nonsense activity generator
@@ -125,7 +123,8 @@ cask "rustdesk"
 cask "spotify"
 # Video game digital distribution service
 cask "steam"
-cask "cristipufu/tap/strata", trusted: true
+# File manager; called "strata" before December 2026
+cask "cristipufu/tap/strata-files", trusted: true
 # Messaging app with a focus on speed and security
 cask "telegram"
 # Calling and messaging application focusing on security
@@ -152,7 +151,6 @@ mas "Pine Player", id: 1112075769
 mas "RunCat", id: 1429033973
 npm "@angular/cli"
 npm "@fission-ai/openspec"
-npm "corepack"
 npm "pnpm"
 # Animated pixel-art terminal screensaver
 cargo "metrocity"

@@ -28,7 +28,6 @@ brew "difftastic"
 # ── Yazi and its previews ─────────────────────────────────────────────
 brew "yazi"
 brew "ffmpeg"
-brew "ffmpegthumbnailer"
 brew "imagemagick"
 brew "pandoc"
 brew "poppler"
