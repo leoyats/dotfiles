@@ -58,9 +58,17 @@ fi
 # 3. Apps, CLI tools, zsh plugins, Starship
 if (( OWN_BREW )); then
   info "Installing everything from ~/.Brewfile..."
-  if ! brew bundle --file="$HOME/.Brewfile"; then
+  # On a new Mac npm packages wait for nvm's Node.js: without npm, brew bundle would install its own Node
+  BUNDLE="$(mktemp)"
+  if command -v npm >/dev/null 2>&1; then
+    cp "$HOME/.Brewfile" "$BUNDLE"
+  else
+    grep -vE '^npm ' "$HOME/.Brewfile" > "$BUNDLE"
+  fi
+  if ! brew bundle --file="$BUNDLE"; then
     warn "Some Brewfile entries failed. Run 'brew bundle --file=~/.Brewfile' again to see which."
   fi
+  rm -f "$BUNDLE"
 else
   info "Checking that the shared Homebrew has everything from ~/.Brewfile..."
   # Only what Homebrew shares: npm and Cargo packages are per user, mas needs the owner.

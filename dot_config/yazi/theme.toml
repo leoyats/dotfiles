@@ -10,6 +10,11 @@ border_style = { fg = "bright-black" }
 
 [mode]
 normal_main = { fg = "black", bg = "blue", bold = true }
+normal_alt  = { fg = "blue", bg = "black" }              # file size and position in the status bar
+select_main = { fg = "black", bg = "green", bold = true }
+select_alt  = { fg = "green", bg = "black" }
+unset_main  = { fg = "black", bg = "red", bold = true }
+unset_alt   = { fg = "red", bg = "black" }
 
 [filetype]
 rules = [

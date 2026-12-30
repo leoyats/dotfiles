@@ -42,6 +42,9 @@
 [delta]
 	navigate = true        # n / N jump between files in a diff
 	line-numbers = true
+	line-numbers-zero-style = brightblack    # delta's own greys can't be read on Tokyo Night
+	line-numbers-minus-style = red
+	line-numbers-plus-style = green
 	side-by-side = hunk,130    # two columns for changed lines, only if there are 130+ columns
 	syntax-theme = ansi    # terminal colors: follows Ghostty's light/dark theme
 	hyperlinks = true      # Cmd-click a line number to open it in Zed

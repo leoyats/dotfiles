@@ -74,7 +74,7 @@ customCommands:
     context: localBranches
     description: Delete branches whose remote is gone
     command: >-
-      git fetch --prune && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | xargs -n1 git branch -D
+      git fetch --prune && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | while read -r b; do git branch -D "$b"; done
     output: popup
     prompts:
       - { type: confirm, title: Prune, body: "Delete all local branches whose remote is gone?" }

@@ -26,9 +26,10 @@ fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 # installed there with nvm's own script).
 export NVM_DIR="$HOME/.nvm"
 if [[ -d "$NVM_DIR/versions/node" ]]; then
-  _nvm_def=""; [[ -r "$NVM_DIR/alias/default" ]] && _nvm_def="$(<"$NVM_DIR/alias/default")"
-  _nvm_bin=("$NVM_DIR"/versions/node/v${_nvm_def#v}*/bin(N[1]))
-  [[ -n "$_nvm_def" ]] || _nvm_bin=()
+  # Follow aliases to a version: default -> lts/* -> lts/<name> -> v24.1.0
+  _nvm_def=default
+  repeat 5; do [[ -f "$NVM_DIR/alias/$_nvm_def" ]] || break; _nvm_def="$(<"$NVM_DIR/alias/$_nvm_def")"; done
+  _nvm_bin=("$NVM_DIR"/versions/node/v${_nvm_def#v}(|.*)/bin(NnOn[1]))   # "22" = the newest 22.x
   (( ${#_nvm_bin} )) || _nvm_bin=("$NVM_DIR"/versions/node/*/bin(NnOn[1]))   # fallback: newest
   (( ${#_nvm_bin} )) && path=("${_nvm_bin[1]}" $path)
   unset _nvm_bin _nvm_def
@@ -74,6 +75,7 @@ _zdump_old=( "$ZSH_COMPDUMP"(N.mh+24) )   # non-empty if the dump is older than 
 if [[ -O $HOMEBREW_PREFIX ]]; then _cflag=-i; else _cflag=-u; fi
 if (( ${#_zdump_old} )) || [[ ! -s $ZSH_COMPDUMP ]]; then
   compinit $_cflag -d "$ZSH_COMPDUMP"
+  touch -- "$ZSH_COMPDUMP"   # compinit leaves an unchanged dump alone, so its age would never reset
 else
   compinit -C -d "$ZSH_COMPDUMP"
 fi
@@ -102,9 +104,10 @@ bindkey '^[[Z' reverse-menu-complete                                            
 
 # Esc Esc — add/remove `sudo` (on an empty line: the previous command)
 _sudo_toggle() {
-  [[ -z $BUFFER ]] && zle up-history
+  [[ -z $BUFFER ]] && zle .up-history   # the dot: no grey suggestion left behind
   if [[ $BUFFER == sudo\ * ]]; then BUFFER=${BUFFER#sudo }; else BUFFER="sudo $BUFFER"; fi
-  zle end-of-line
+  POSTDISPLAY=
+  zle .end-of-line
 }
 zle -N _sudo_toggle
 bindkey '\e\e' _sudo_toggle
@@ -159,6 +162,7 @@ _init_file() {
 
 # ── Tools ─────────────────────────────────────────────────────────────
 (( $+commands[bat] ))    && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+[[ $OSTYPE == linux* ]] && export MANROFFOPT=-c   # GNU man: without it bold text turns into 1m…0m
 _init_file zoxide init zsh && source $REPLY   # z <dir>, zi = interactive
 # z <Tab> — folders here (like cd), then visited ones from zoxide's database: names that start
 # with the typed text; if there are none at all, any match. 1st Tab lists, 2nd starts choosing.
@@ -193,9 +197,9 @@ fi
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 
 # fzf — Ctrl-R history, Ctrl-T files, Alt-C cd. Terminal colors (--color=16) so it
-# follows Ghostty's light/dark theme; fd for file lists; bat previews.
+# follows Ghostty's light/dark theme; fd for file lists; bat previews (file info for images and other binaries).
 if (( $+commands[fzf] )); then
-  export FZF_DEFAULT_OPTS="--height=60% --layout=reverse --border=rounded --color=16"
+  export FZF_DEFAULT_OPTS="--height=60% --layout=reverse --border=rounded --color=16,bg+:0,gutter:-1"
   if (( $+commands[fd] )); then
     export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
     export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
@@ -203,7 +207,7 @@ if (( $+commands[fzf] )); then
     _fzf_compgen_path() { fd --hidden --follow --exclude .git . "$1"; }   # for **<Tab>
     _fzf_compgen_dir()  { fd --type d --hidden --follow --exclude .git . "$1"; }
   fi
-  (( $+commands[bat] )) && export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range=:300 {}' --preview-window=right,60%"
+  (( $+commands[bat] )) && export FZF_CTRL_T_OPTS="--preview 'if file -Lb --mime {} | grep -q charset=binary; then file -Lb {}; ls -lh {}; else bat --color=always --line-range=:300 {}; fi' --preview-window=right,60%"
   export FZF_ALT_C_OPTS="--preview 'ls -la {} | head -60'"
   _init_file fzf --zsh && source $REPLY
 fi
