@@ -48,8 +48,8 @@ export CLICOLOR=1             # colored `ls` on macOS
 
 # ── History (same format Oh My Zsh used, so ~/.zsh_history keeps working) ──
 HISTFILE="$HOME/.zsh_history"
-HISTSIZE=50000
-SAVEHIST=10000
+HISTSIZE=60000                # above SAVEHIST: room to drop duplicates first
+SAVEHIST=50000
 setopt EXTENDED_HISTORY       # store timestamps
 setopt SHARE_HISTORY          # share between open terminals
 setopt HIST_EXPIRE_DUPS_FIRST HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
@@ -211,6 +211,16 @@ y() {
   fi
   rm -f -- "$tmp"
 }
+
+# terrahour — uses its own colors, not the terminal's: pick the theme by macOS light/dark mode.
+# Another one for a single run: terrahour --theme nord
+if (( $+commands[terrahour] )); then
+  terrahour() {
+    local theme=light
+    [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == Dark ]] && theme=midnight
+    command terrahour --theme $theme "$@"
+  }
+fi
 
 # Machine-specific or secret settings (not tracked by chezmoi)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

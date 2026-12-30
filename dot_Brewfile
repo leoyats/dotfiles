@@ -119,8 +119,6 @@ cask "obsidian"
 cask "orbstack"
 # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "pearcleaner"
-# Peer to peer Bitorrent client
-cask "qbittorrent"
 # Imaging utility to install operating systems to a microSD card
 cask "raspberry-pi-imager"
 # Open source virtual/remote desktop application

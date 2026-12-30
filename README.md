@@ -87,7 +87,7 @@ so the script only sets up the dotfiles:
 - `.zshrc` puts Homebrew on `PATH` by itself and trusts its completions even though another user owns them.
 
 Not synced on purpose: `gh auth login` and SSH keys, set them up per user.
-Yazi plugins, Node.js versions and WebStorm (it lives in `~/Applications`) are per user too.
+Yazi plugins, Node.js versions, Cargo packages (`cargo install metrocity`) and WebStorm (it lives in `~/Applications`) are per user too.
 So is the MesloLGS NF font; to share it, run once from the Homebrew owner's account:
 `sudo cp ~/Library/Fonts/MesloLGS* /Library/Fonts/`.
 To pull later changes: `chezmoi update`.

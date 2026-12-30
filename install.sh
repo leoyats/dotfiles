@@ -63,9 +63,13 @@ if (( OWN_BREW )); then
   fi
 else
   info "Checking that the shared Homebrew has everything from ~/.Brewfile..."
-  if ! brew bundle check --file="$HOME/.Brewfile" --no-upgrade >/dev/null 2>&1; then
-    warn "Some Brewfile entries are missing. Log in as '$BREW_OWNER' and run: brew bundle --file=~/.Brewfile"
+  # Only what Homebrew shares: npm and Cargo packages are per user, mas needs the owner.
+  SHARED_BREWFILE="$(mktemp)"
+  grep -E '^(tap|brew|cask) ' "$HOME/.Brewfile" > "$SHARED_BREWFILE"
+  if ! brew bundle check --file="$SHARED_BREWFILE" --no-upgrade >/dev/null 2>&1; then
+    warn "Some shared apps or tools are missing. Log in as '$BREW_OWNER' and run: brew bundle --file=~/.Brewfile"
   fi
+  rm -f "$SHARED_BREWFILE"
 fi
 
 # 4. Re-apply: some configs switch features on only when the tool is installed (e.g. delta in git)
