@@ -51,6 +51,8 @@ brew "poppler"
 brew "resvg"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Rust toolchain, builds the Cargo packages at the end of this file
+brew "rust"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
 # SMART hard drive monitoring
@@ -156,3 +158,5 @@ npm "@angular/cli"
 npm "@fission-ai/openspec"
 npm "corepack"
 npm "pnpm"
+# Animated pixel-art terminal screensaver
+cargo "metrocity"

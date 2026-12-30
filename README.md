@@ -62,7 +62,7 @@ What the script doesn't do:
 | :--- | :--- | :--- |
 | **Bootstrap** | [`install.sh`](install.sh) | Installs Homebrew, applies dotfiles, runs the Brewfile |
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
-| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps and global npm packages from `~/.Brewfile` |
+| **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps, global npm packages and Cargo packages from `~/.Brewfile` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
 | **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; local models via LM Studio, Claude as an external agent |
 | **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | Installed into `~/Applications`; settings aren't tracked here |
