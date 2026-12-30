@@ -169,6 +169,9 @@ On Bazzite use `~/.Brewfile-linux` in these commands; `brewup` picks the right f
 > Don't run `brew bundle cleanup` on Bazzite: it can offer to remove the Flatpaks that come with the system,
 > because they aren't in `~/.Brewfile-linux`.
 
+`.github/check.sh` checks the scripts and applies the repo to a temporary folder as both systems. GitHub Actions runs it
+on every push, plus gitleaks for secrets in the history.
+
 Machine-specific or secret settings go in `~/.zshrc.local` (loaded by `.zshrc`) and `~/.gitconfig.local`
 (included by `.gitconfig`): chezmoi doesn't track them.
 
