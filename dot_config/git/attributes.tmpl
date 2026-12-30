@@ -1,0 +1,5 @@
+{{- /* The list of files comes from mergiraf itself; without mergiraf this file isn't created. */ -}}
+{{- if lookPath "mergiraf" -}}
+# File types that mergiraf merges by syntax (the driver is in ~/.gitconfig)
+{{ output "mergiraf" "languages" "--gitattributes" }}
+{{- end -}}

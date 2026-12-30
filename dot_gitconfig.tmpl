@@ -55,6 +55,14 @@
 	hunk-header-decoration-style = none
 {{- end }}
 
+{{- if lookPath "mergiraf" }}
+# mergiraf: resolves conflicts by syntax, for the file types in ~/.config/git/attributes
+# Switch it off for one command: mergiraf=0 git rebase main
+[merge "mergiraf"]
+	name = mergiraf
+	driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
+{{- end }}
+
 {{- if eq .chezmoi.os "darwin" }}
 [credential]
 	helper = osxkeychain

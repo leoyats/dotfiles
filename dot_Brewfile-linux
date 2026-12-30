@@ -24,6 +24,7 @@ brew "gh"
 brew "lazygit"
 brew "git-delta"
 brew "difftastic"
+brew "mergiraf"
 
 # ── Yazi and its previews ─────────────────────────────────────────────
 brew "yazi"

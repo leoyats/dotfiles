@@ -41,6 +41,8 @@ brew "lazygit"
 brew "linecast"
 # Mac App Store command-line interface
 brew "mas"
+# Syntax-aware git merge driver
+brew "mergiraf"
 # Node.js versions and global npm CLIs: the list is in ~/.config/mise/config.toml
 brew "mise"
 # Converts documents: Word, Excel, PowerPoint, EPUB previews in Yazi
