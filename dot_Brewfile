@@ -39,6 +39,8 @@ brew "jq"
 brew "lavat"
 # Simple terminal UI for git commands
 brew "lazygit"
+# Weather, sky, moon, sun, tides, radar and maps in the terminal
+brew "linecast"
 # Mac App Store command-line interface
 brew "mas"
 # Manage multiple Node.js versions
@@ -55,6 +57,8 @@ brew "sevenzip"
 brew "smartmontools"
 # Cross-shell prompt for astronauts
 brew "starship"
+# World clock with a day and night map
+brew "terrahour"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Blazing fast terminal file manager written in Rust, based on async I/O
