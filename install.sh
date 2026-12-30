@@ -45,10 +45,10 @@ if ! command -v chezmoi >/dev/null 2>&1; then
 fi
 if [[ -d "$HOME/.local/share/chezmoi/.git" ]]; then
   info "Updating dotfiles (chezmoi update)..."
-  chezmoi update   # git pull + apply; asks before overwriting files you changed locally
+  chezmoi update --exclude=scripts   # git pull + apply; asks before overwriting files you changed locally
 else
   info "Initializing dotfiles from github.com/$GITHUB_USER/dotfiles..."
-  chezmoi init --apply "$GITHUB_USER"
+  chezmoi init --apply --exclude=scripts "$GITHUB_USER"
 fi
 
 # 3. Apps, CLI tools, zsh plugins, Starship
@@ -68,19 +68,9 @@ else
   rm -f "$SHARED_BREWFILE"
 fi
 
-# 4. Re-apply: some configs switch features on only when the tool is installed (e.g. delta in git)
-chezmoi apply
-
-# 5. Yazi plugins (per user; the list is in ~/.config/yazi/package.toml)
-if command -v ya >/dev/null 2>&1; then
-  info "Installing Yazi plugins..."
-  ya pkg install || warn "Run 'ya pkg install' by hand."
-fi
-
-# 6. Node.js and npm CLIs (per user; the list is in ~/.config/mise/config.toml)
-if command -v mise >/dev/null 2>&1; then
-  info "Installing Node.js and npm CLIs..."
-  mise install || warn "Run 'mise install' by hand."
-fi
+# 4. Apply again: some configs switch features on only when the tool is installed (e.g. delta in git),
+#    and now the scripts in .chezmoiscripts can install Yazi plugins, Node.js and npm CLIs
+info "Installing Yazi plugins, Node.js and npm CLIs..."
+chezmoi apply || warn "Something failed, see above. To try again: chezmoi apply"
 
 info "Done. Open Ghostty, then: gh auth login"

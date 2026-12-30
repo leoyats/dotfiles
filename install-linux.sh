@@ -28,24 +28,16 @@ fi
 
 info "Applying dotfiles (asks before overwriting files you changed)..."
 chezmoi init
-chezmoi apply
+chezmoi apply --exclude=scripts
 
 info "Installing apps and tools from ~/.Brewfile-linux..."
 if ! "$BREW" bundle --file="$HOME/.Brewfile-linux"; then
   warn "Some entries failed. Run this script again to see which."
 fi
 
-# Again: delta in .gitconfig is switched on only when it's installed
-chezmoi apply
-
-if command -v ya >/dev/null 2>&1; then
-  info "Installing Yazi plugins..."
-  ya pkg install || warn "Run 'ya pkg install' by hand."
-fi
-
-if command -v mise >/dev/null 2>&1; then
-  info "Installing Node.js and npm CLIs..."
-  mise install || warn "Run 'mise install' by hand."
-fi
+# Again: delta in .gitconfig is switched on only when it's installed,
+# and now the scripts in .chezmoiscripts can install Yazi plugins, Node.js and npm CLIs
+info "Installing Yazi plugins, Node.js and npm CLIs..."
+chezmoi apply || warn "Something failed, see above. To try again: chezmoi apply"
 
 info "Done. Open Ghostty, then: gh auth login"

@@ -112,6 +112,8 @@ How the difference is written down:
 - `.zshrc` checks `$OSTYPE`, `yazi.toml` uses `for = "macos"` / `for = "linux"`;
 - `.chezmoiignore` skips the files of the other system.
 
+`.chezmoiscripts` run by themselves when their list changes: `brew bundle`, `ya pkg install`, `mise install`.
+
 ## Second user
 
 ### macOS
@@ -133,7 +135,7 @@ To pull later changes: `chezmoi update`.
 ### Bazzite
 
 Homebrew belongs to the first user, and `install-linux.sh` stops for anyone else. The tools are shared, so apply only the configs:
-`chezmoi init --apply leoyats/dotfiles`, then in Ghostty `ya pkg install`, `mise install`, `gh auth login`.
+`chezmoi init --apply leoyats/dotfiles`, then in Ghostty `chezmoi apply` and `gh auth login`.
 The MesloLGS Nerd Font is per user: copy it to `~/.local/share/fonts`.
 
 ## Everyday use
@@ -144,7 +146,7 @@ chezmoi add ~/.config/foo    # start tracking a new config
 chezmoi status               # list files that differ from the repo
 chezmoi re-add ~/.Brewfile   # copy a file edited in $HOME back to the repo (not for templates)
 chezmoi diff                 # see what apply would change
-chezmoi apply                # write changes to $HOME
+chezmoi apply                # write changes to $HOME; installs new Brewfile entries, Yazi plugins, npm CLIs
 chezmoi cd                   # jump to the repo, then commit & push
 
 ujust update                                       # Bazzite only: the system, Flatpaks and Homebrew

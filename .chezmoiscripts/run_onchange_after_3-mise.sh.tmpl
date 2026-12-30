@@ -1,0 +1,5 @@
+{{- if lookPath "mise" -}}
+#!/bin/sh
+# `chezmoi apply` runs this when the tool list has changed: {{ include "dot_config/mise/config.toml" | sha256sum }}
+exec mise install
+{{ end -}}

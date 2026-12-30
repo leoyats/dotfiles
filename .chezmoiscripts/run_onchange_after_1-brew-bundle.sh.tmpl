@@ -1,0 +1,11 @@
+{{- $file := ternary "dot_Brewfile" "dot_Brewfile-linux" (eq .chezmoi.os "darwin") -}}
+{{- if lookPath "brew" -}}
+#!/usr/bin/env bash
+# `chezmoi apply` runs this when the Brewfile has changed: {{ include $file | sha256sum }}
+# It installs what's missing, upgrades nothing and removes nothing.
+set -u
+[[ -O "$(brew --prefix)" ]] || exit 0   # Homebrew of another user: only its owner installs packages
+# Never an error for chezmoi: one entry that can't be installed would make it retry on every apply
+brew bundle --no-upgrade --file="$HOME/{{ $file | replace "dot_" "." }}" ||
+  echo "Some Brewfile entries failed, see above. To try again: brewup"
+{{ end -}}
