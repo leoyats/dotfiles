@@ -64,7 +64,7 @@ What the script doesn't do:
 | **Dotfiles** | [chezmoi](https://www.chezmoi.io/) | Tracks and syncs configs |
 | **Packages** | [Homebrew](https://brew.sh) | Formulae, casks, Mac App Store apps, global npm packages and Cargo packages from `~/.Brewfile` |
 | **Terminal** | [Ghostty](https://ghostty.org/) | Tokyo Night, follows macOS light/dark mode |
-| **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; local models via LM Studio, Claude as an external agent |
+| **Editor** | [Zed](https://zed.dev/) | `$EDITOR`; Claude as an external agent |
 | **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | Installed into `~/Applications`; settings aren't tracked here |
 | **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, lazy-loaded nvm, Oh My Zsh–style git aliases |
 | **Prompt** | [Starship](https://starship.rs/) | Folder and git branch in pills, the rest as quiet text; exit code and duration on the right |

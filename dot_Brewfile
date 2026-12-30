@@ -83,8 +83,6 @@ cask "android-platform-tools"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
-# Run Stable Diffusion locally
-cask "draw-things"
 # Tool to flash OS images to SD cards & USB drives
 cask "etcher"
 # MesloLGS NF: the font in the Ghostty config
@@ -105,8 +103,6 @@ cask "jellyfin-media-player"
 cask "keka"
 # Customise mouse behavior
 cask "linearmouse"
-# Discover, download, and run local LLMs
-cask "lm-studio"
 # Open-source firewall to block unknown outgoing connections
 cask "lulu"
 # Screenshot and screen recording tool

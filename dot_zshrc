@@ -10,7 +10,7 @@ if [[ -z $HOMEBREW_PREFIX && -x /opt/homebrew/bin/brew ]]; then
   path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
 fi
 : ${HOMEBREW_PREFIX:=/opt/homebrew}
-path=("$HOME/.local/bin" $path "$HOME/.lmstudio/bin" "$HOME/.cargo/bin")
+path=("$HOME/.local/bin" $path "$HOME/.cargo/bin")
 fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
 # ── Node via nvm, without the ~0.5 s startup cost ─────────────────────
