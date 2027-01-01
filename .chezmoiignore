@@ -12,4 +12,6 @@ assets/**
 .Brewfile
 .config/linearmouse
 .config/linearmouse/**
+.config/herdr/plugins/config/herdr-navigator
+.config/herdr/plugins/config/herdr-navigator/**
 {{ end }}

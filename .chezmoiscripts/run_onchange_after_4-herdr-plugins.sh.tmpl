@@ -1,0 +1,28 @@
+{{- if and (lookPath "herdr") (lookPath "jq") -}}
+#!/usr/bin/env bash
+# `chezmoi apply` runs this when the list below has changed.
+# Pinned to a commit: plugins run without a sandbox, so read the changes before moving a pin.
+set -u
+failed=0
+plugin() {   # <owner/repo> <commit>
+  local have
+  have=$(jq -r --arg r "$1" '.[] | select("\(.source.owner)/\(.source.repo)" == $r) | .source.resolved_commit' \
+    "$HOME/.config/herdr/plugins.json" 2>/dev/null)
+  [[ "$have" == "$2" ]] || herdr plugin install "$1" --ref "$2" --yes || failed=1
+}
+
+plugin cloudmanic/herdr-plus f38df3570bea8f7ca71dc1ba11bce3b123d14402     # 0.1.24
+plugin persiyanov/herdr-reviewr bb71050caa5d3a0b1a414527783eb7a772447f9f  # 0.52.2
+# Built from source
+{{- if eq .chezmoi.os "darwin" }}
+if command -v cargo >/dev/null; then
+  plugin thanhdat77/herdr-navigator 313b753b1f98f802b7d861430a13cb95a86e8dd3  # 0.3.6
+else
+  echo "Herdr Navigator skipped: it needs cargo"
+fi
+{{- else }}: Herdr Navigator needs the Rust toolchain, so it's macOS only
+{{- end }}
+# Never an error for chezmoi, otherwise it would retry on every apply
+(( failed )) && echo "Some Herdr plugins failed, see above"
+exit 0
+{{ end -}}

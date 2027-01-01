@@ -1,0 +1,9 @@
+# Herdr Navigator (Ctrl-B t). Only what differs from its defaults; all options: examples/default-config.toml in its repo
+[picker]
+prefix_workspace_labels = false        # "footbridge", not "dir: footbridge"
+directory_template = "default.toml"    # Alt-Enter: open the folder with the tabs of this Herdr Plus project
+
+# Projects that zoxide hasn't seen yet
+[[roots]]
+path = {{ if eq .chezmoi.os "darwin" }}"~/My Files Local/Projects"{{ else }}"~/Projects"{{ end }}
+max_depth = 2   # the folder itself and the projects in it

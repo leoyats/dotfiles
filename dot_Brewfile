@@ -29,6 +29,8 @@ brew "gh"
 brew "glow"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Terminal multiplexer for AI coding agents
+brew "herdr"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Lightweight and flexible command-line JSON processor

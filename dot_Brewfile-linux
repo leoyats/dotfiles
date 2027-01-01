@@ -37,6 +37,7 @@ brew "sevenzip"
 brew "sqlite"
 
 # ── Other CLI ─────────────────────────────────────────────────────────
+brew "herdr"  # terminals for coding agents: ~/.config/herdr/config.toml
 brew "mise"   # Node.js and npm CLIs: ~/.config/mise/config.toml
 brew "smartmontools"
 brew "yt-dlp"

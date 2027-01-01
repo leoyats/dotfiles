@@ -1,0 +1,13 @@
+# Herdr Plus: tabs for every new git worktree (Ctrl-B Shift-G)
+repo = "*"
+
+[[tabs]]
+name = "claude"
+command = "claude"
+
+[[tabs]]
+name = "lazygit"
+command = "lazygit"
+
+[[tabs]]
+name = "terminal"

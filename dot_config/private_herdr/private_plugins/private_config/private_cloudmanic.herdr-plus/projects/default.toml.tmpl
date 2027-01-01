@@ -1,0 +1,14 @@
+# Herdr Plus: the tabs Herdr Navigator opens in any folder with Alt-Enter
+name = "Projects"
+working_dir = {{ if eq .chezmoi.os "darwin" }}"~/My Files Local/Projects"{{ else }}"~/Projects"{{ end }}
+
+[[tabs]]
+name = "claude"
+command = "claude"
+
+[[tabs]]
+name = "lazygit"
+command = "lazygit"
+
+[[tabs]]
+name = "terminal"

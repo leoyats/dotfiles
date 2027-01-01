@@ -86,6 +86,7 @@ An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to swit
 | **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs (two columns on wide windows), GitHub login, SSH commit signing |
 | **Merging** | [mergiraf](https://mergiraf.org/) | Resolves conflicts by syntax in code, JSON, YAML and TOML; `mergiraf=0 git …` switches it off for one command |
 | **Git UI** | [lazygit](https://github.com/jesseduffield/lazygit) | `lg`: browse changes file by file, stage, commit, push; diffs rendered by delta or difftastic |
+| **Agents** | [Herdr](https://herdr.dev/) | Runs several Claude Code sessions side by side, one workspace per project; Tokyo Night, follows the system light/dark mode |
 | **CLI** | [bat](https://github.com/sharkdp/bat), [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep), [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Everyday file viewing, search and downloads |
 | **File manager** | [Yazi](https://yazi-rs.github.io/) | Terminal file manager with previews: images, video, PDF, Markdown, Office files, EPUB, Jupyter, CSV, SQLite, music info |
 | **Monitoring** | [btop](https://github.com/aristocratos/btop) | System resource monitor |
@@ -109,11 +110,11 @@ and Dolphin, Ark, Gwenview, Haruna, Okular, Spectacle, KRunner in place of their
 
 How the difference is written down:
 
-- templates (`*.tmpl`) check `.chezmoi.os`: `.gitconfig`, `ghostty/config`, `starship.toml`, `yazi/keymap.toml`;
+- templates (`*.tmpl`) check `.chezmoi.os`: `.gitconfig`, `ghostty/config`, `starship.toml`, `yazi/keymap.toml`, `herdr`;
 - `.zshrc` checks `$OSTYPE`, `yazi.toml` uses `for = "macos"` / `for = "linux"`;
 - `.chezmoiignore` skips the files of the other system.
 
-`.chezmoiscripts` run by themselves when their list changes: `brew bundle`, `ya pkg install`, `mise install`.
+`.chezmoiscripts` run by themselves when their list changes: `brew bundle`, `ya pkg install`, `mise install`, `herdr plugin install`.
 
 ## Second user
 
@@ -163,7 +164,7 @@ brew bundle dump --file=~/.Brewfile --force        # regenerate from what's inst
 > user's folder there), then run `chezmoi re-add ~/.Brewfile` and commit.
 
 On Bazzite use `~/.Brewfile-linux` in these commands; `brewup` picks the right file by itself.
-`.gitconfig`, `ghostty/config`, `starship.toml` and `yazi/keymap.toml` are templates: change them with `chezmoi edit`, not `re-add`.
+`.gitconfig`, `ghostty/config`, `starship.toml`, `yazi/keymap.toml` and `herdr/config.toml` are templates: change them with `chezmoi edit`, not `re-add`.
 
 > [!CAUTION]
 > Don't run `brew bundle cleanup` on Bazzite: it can offer to remove the Flatpaks that come with the system,
@@ -214,6 +215,27 @@ Images:
 </details>
 
 <details>
+<summary><b>Herdr keys</b></summary>
+
+Press <kbd>Ctrl</kbd>+<kbd>B</kbd>, let go, then:
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>t</kbd> | Jump to a project or agent; on macOS <kbd>Alt</kbd>+<kbd>Enter</kbd> there opens a folder with Claude, lazygit and a shell in tabs |
+| <kbd>a</kbd> | Back to the previous project (macOS) |
+| <kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>9</kbd> | Jump to an agent by its number |
+| <kbd>o</kbd> | Open what the last notification was about |
+| <kbd>d</kbd> | Review the agent's diff |
+| <kbd>y</kbd> / <kbd>Alt</kbd>+<kbd>G</kbd> | Yazi / lazygit |
+| <kbd>Shift</kbd>+<kbd>G</kbd> | New git worktree with the same three tabs |
+| <kbd>q</kbd> / <kbd>?</kbd> | Leave, the agents keep working / all keys |
+
+Plugins are pinned to a commit in `.chezmoiscripts/run_onchange_after_4-herdr-plugins.sh.tmpl`: they run without a sandbox,
+so read the changes before moving a pin.
+
+</details>
+
+<details>
 <summary><b>lazygit keys</b></summary>
 
 | Key | Action |
@@ -238,7 +260,7 @@ with `chezmoi edit ~/.gitconfig`.
 
 ## What's tracked
 
-`.zshrc`, `.gitconfig` (template: name/email per user; delta, mergiraf and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `mise` (Node.js, npm CLIs), `btop`, `bat`, `ripgrep`, `lazygit`, `yt-dlp`, `linearmouse` (macOS).
+`.zshrc`, `.gitconfig` (template: name/email per user; delta, mergiraf and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `mise` (Node.js, npm CLIs), `btop`, `bat`, `ripgrep`, `lazygit`, `herdr` (+ its plugins' settings), `yt-dlp`, `linearmouse` (macOS).
 In `~/.claude/settings.json` only the status line is managed, Claude Code keeps the rest of the file itself.
 
 Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.
