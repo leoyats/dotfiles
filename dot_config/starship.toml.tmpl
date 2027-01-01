@@ -3,6 +3,8 @@
 # Terminal (ANSI) colors only, so it follows Ghostty's light/dark theme.
 # Managed by chezmoi: chezmoi edit --apply ~/.config/starship.toml
 
+command_timeout = 1000   # ms; the default 500 is too short for the first start of git or node
+
 format = """
 [](accent)[{{ if eq .chezmoi.os "darwin" }}󰀵{{ else }}{{ end }}](fg:black bg:accent)$directory[](accent)$hostname$username\
 ( [](purple)$git_branch[](purple))$git_state$git_status\

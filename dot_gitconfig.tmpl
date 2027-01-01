@@ -5,10 +5,8 @@
 [init]
 	defaultBranch = main
 [core]
-{{- if eq .chezmoi.os "darwin" }}
-	# Faster `git status` in big repos (built-in macOS file watcher)
-	fsmonitor = true
-{{- end }}
+	# No global `fsmonitor = true`: with it Starship runs `git status` before every prompt instead of its own
+	# faster check, and that can time out. For one huge repo: git config core.fsmonitor true
 	untrackedCache = true
 [pull]
 	rebase = true
