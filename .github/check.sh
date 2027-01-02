@@ -12,7 +12,7 @@ trap 'rm -rf -- "${tmp:?}"' EXIT
 step "Shell scripts"
 shellcheck --severity=warning install.sh install-linux.sh .github/check.sh \
   dot_config/yazi/preview.sh dot_config/private_herdr/executable_review.sh private_dot_claude/modify_private_settings.json \
-  private_dot_claude/modify_CLAUDE.md
+  private_dot_claude/modify_CLAUDE.md private_dot_claude/executable_statusline.sh
 zsh -n dot_zshrc
 
 for os in darwin linux; do

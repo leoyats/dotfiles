@@ -1,9 +1,9 @@
 #!/bin/sh
-# ~/.claude/settings.json: only the status line is managed here (its look: [profiles] in starship.toml).
+# ~/.claude/settings.json: only the status line is managed here (statusline.sh, next to it).
 # Claude Code writes the rest of the file itself, so chezmoi gives us the current one on stdin
 # and saves what we print. Without jq the file stays as it is.
 current=$(cat)
 [ -n "$current" ] || current='{}'
 printf '%s\n' "$current" |
-  jq '.statusLine = (.statusLine // {}) + {type: "command", command: "starship statusline claude-code"}' 2>/dev/null ||
+  jq '.statusLine = (.statusLine // {}) + {type: "command", command: "~/.claude/statusline.sh", refreshInterval: 60}' 2>/dev/null ||
   printf '%s\n' "$current"

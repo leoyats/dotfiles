@@ -82,7 +82,7 @@ An SSH key works as on macOS: once it's in `~/.ssh`, run `chezmoi apply` to swit
 | **IDE** | [WebStorm](https://www.jetbrains.com/webstorm/) | macOS only. Installed into `~/Applications`; settings aren't tracked here |
 | **Shell** | Plain Zsh (no framework) | autosuggestions & syntax highlighting from Homebrew, zoxide, fzf, Oh My Zsh–style git aliases |
 | **Node.js** | [mise](https://mise.jdx.dev/) | Node, pnpm and global npm CLIs from `~/.config/mise/config.toml`; follows a project's `.nvmrc` |
-| **Prompt** | [Starship](https://starship.rs/) | Folder and git branch in pills, the rest as quiet text; exit code and duration on the right |
+| **Prompt** | [Starship](https://starship.rs/) | Folder and git branch in one pill, the rest as quiet text; exit code and duration on the right; in Claude Code a second pill with the model, context and plan limits |
 | **Git** | [delta](https://github.com/dandavison/delta) + [gh](https://cli.github.com/) | Highlighted diffs (two columns on wide windows), GitHub login, SSH commit signing |
 | **Merging** | [mergiraf](https://mergiraf.org/) | Resolves conflicts by syntax in code, JSON, YAML and TOML; `mergiraf=0 git …` switches it off for one command |
 | **Git UI** | [lazygit](https://github.com/jesseduffield/lazygit) | `lg`: browse changes file by file, stage, commit, push; diffs rendered by delta or difftastic |
@@ -261,7 +261,7 @@ with `chezmoi edit ~/.gitconfig`.
 ## What's tracked
 
 `.zshrc`, `.gitconfig` (template: name/email per user; delta, mergiraf and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `mise` (Node.js, npm CLIs), `btop`, `bat`, `ripgrep`, `lazygit`, `herdr` (+ its plugins' settings), `yt-dlp`, `linearmouse` (macOS).
-In `~/.claude/settings.json` only the status line is managed, Claude Code keeps the rest of the file itself.
+In `~/.claude/settings.json` only the status line (`statusline.sh`) is managed, Claude Code keeps the rest of the file itself.
 In `~/.claude/CLAUDE.md` only the rule to delete with `trash` instead of `rm`, the rest of the file is yours.
 
 Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.
