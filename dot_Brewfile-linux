@@ -20,6 +20,7 @@ brew "fd"
 brew "jq"
 brew "ripgrep"
 brew "tree"
+brew "trash-cli"   # `trash`: delete to the KDE trash; macOS has its own
 brew "gh"
 brew "lazygit"
 brew "git-delta"

@@ -262,6 +262,7 @@ with `chezmoi edit ~/.gitconfig`.
 
 `.zshrc`, `.gitconfig` (template: name/email per user; delta, mergiraf and SSH commit signing switch on when installed / when a key exists), `.Brewfile` (macOS) or `.Brewfile-linux` (Bazzite), and under `~/.config`: `starship.toml`, `ghostty`, `zed`, `git`, `yazi` (+ `package.toml` with plugins, `preview.sh`), `glow` (Markdown colors), `mise` (Node.js, npm CLIs), `btop`, `bat`, `ripgrep`, `lazygit`, `herdr` (+ its plugins' settings), `yt-dlp`, `linearmouse` (macOS).
 In `~/.claude/settings.json` only the status line is managed, Claude Code keeps the rest of the file itself.
+In `~/.claude/CLAUDE.md` only the rule to delete with `trash` instead of `rm`, the rest of the file is yours.
 
 Yazi plugins (git status, smart-enter, full-border, chmod, toggle-pane, piper, smart-paste) aren't stored in the repo, only listed in `package.toml`.
 The exception is `image-view`, our own plugin: it lives in `dot_config/yazi/plugins/image-view.yazi`.
