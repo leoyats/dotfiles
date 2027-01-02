@@ -1,0 +1,2 @@
+# herdr-reviewr. chezmoi only creates this file: review.sh sets the theme by the system light/dark mode
+theme = "tokyo-night"

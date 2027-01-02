@@ -59,8 +59,8 @@ goto = ["prefix+g", "prefix+t"]
 {{ end }}
 [[keys.command]]
 key = "prefix+d"
-type = "plugin_action"
-command = "persiyanov.reviewr.toggle"
+type = "shell"
+command = "~/.config/herdr/review.sh"   # reviewr in the light or dark theme
 description = "review the agent's diff"
 
 [[keys.command]]
